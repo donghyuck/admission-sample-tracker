@@ -17,12 +17,14 @@
 <small>기존 학과의 새 날짜는 해당 학과를 연 뒤 추가하세요. 백업 복원 시 같은 날짜를 덮어쓰지 않습니다.</small></section>
 <details><summary>첫 회차 JSON 형식과 예시</summary><p>첫날과 이후 회차는 같은 형식입니다. 학과 이름은 university와 department를 조합합니다. 대학명, 학과명, 모집군, 학년도, 전형, 본인 점수는 학과별로 동일하게 유지하세요. 각 표본의 해당 군 이름은 ‘대학명 학과명’과 일치해야 합니다.</p><pre id=example></pre><p>rows는 1등부터 본인 바로 위까지 적습니다. 군별 배열은 모집단위, 예측(최·추·경·불), 등록순위 순입니다. 없는 군은 생략하고 상세 미확인은 units에 null을 씁니다. 환산점수는 소수점 여섯 자리까지 지원합니다.</p></details>
 <footer>개인 기록은 이 브라우저에만 저장됩니다. 기기를 바꾸거나 사이트 데이터를 지우기 전 학과별 백업을 보관하세요.</footer></main>
-<main id=analysis hidden><div class=line id=schoolbar><button id=switcher>‹ 학과 전환 · 새 학과</button><span id=protected class=tag></span></div><header><div><small id=meta></small><h1 id=schoolName></h1><p>내 환산점수 <span class=myscore></span>점　·　모집 <span id=seats></span>명</p></div><div id=stamp class=pill></div></header>
+<main id=analysis hidden><div class=line id=schoolbar><button id=switcher>‹ 학과 전환 · 새 학과</button><span id=protected class=tag></span></div><header><div><small id=meta></small><div class="majorTitle"><h1 id=schoolName></h1><span class="quota">모집 <span id=seats></span>명</span></div><p>내 환산점수 <span class=myscore></span>점</p></div><div id=stamp class=pill></div></header>
 <style>
 html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;background:#fff0eb}#record{width:100%}#testFlag{color:#8a4904;font-weight:bold}#roundAdd button,#remove{margin-top:8px}#diff td:nth-child(3){min-width:240px;white-space:pre-line}#mix{display:flex;gap:3px;height:14px;border-radius:6px;overflow:hidden;margin:15px 0}.first{background:#006757}.wait{background:#37b5a3}.border{background:#b55d00}.missing{background:#aaa}.locked{background:#455a74}.possible{background:#90a7bd}.bucket{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-radius:0;border-bottom:1px solid #dfebef;background:none;text-align:right;font-size:14px}.bucket span:first-child{flex-shrink:0}.bucket i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.bucket b{color:#102e47}.bucket span+span{font-weight:400}.panel p{font-size:14px}#proof{font-weight:650;color:#00695f}.block{margin-top:18px}.stats{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:clamp(24px,4vw,36px)}.stat{min-width:0}.panel strong{font-size:18px}.hero .sub{color:#e6f6fa}.bucket:hover{background:#f2faf8}.scroll:empty{margin:0}#stats small{font-size:14px}#stamp{font-size:13px}#matrix td:not(:first-child){text-align:right}#analysis header{padding-top:16px}#testFlag:empty{margin:0}#samples td:last-child{white-space:normal;min-width:190px}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.stat strong{font-size:25px}.stat span{font-size:12px}.bucket{font-size:13px}#stats small{font-size:13px}}
 </style>
 <style>
+.majorTitle{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:5px 0 9px}.majorTitle h1{margin:0}.quota{white-space:nowrap;border-radius:8px;padding:4px 10px;font-weight:700;color:#075f59;background:#d9f2ef}
+#stats .stat{container-type:inline-size}#stats .stat:nth-child(-n+2) strong{font-size:clamp(18px,19cqi,34px);letter-spacing:-.6px}#stats .stat strong.longRank{font-size:clamp(14px,12cqi,31px)}
 #variants82{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 #variants82 div{padding:15px;border-radius:12px;background:#eff4f9;display:grid;align-content:start;gap:4px}
 #variants82 div:nth-child(2){background:#dff6ef;color:#006457}
@@ -131,7 +133,8 @@ function makeProfile(first){
 }
 function addSchoolButton(id,x){
  let b=document.createElement('button'),v=document.createElement('span')
- b.textContent=titleOf(x);v.textContent=describe(x)+' · 기준 '+x.date;b.append(v)
+ const latestReal=readExtra(id).filter(t=>!t.simulation).sort((a,b)=>b.date.localeCompare(a.date))[0]||x
+ b.textContent=titleOf(x)+' · 모집 '+latestReal.seats+'명';v.textContent=describe(x)+' · 기준 '+x.date;b.append(v)
  b.onclick=()=>openMajor(id);$('choose').append(b);$('stored').hidden=false
 }
 function readList(){
@@ -281,8 +284,9 @@ function preferred(t){
 function renderMain(r,p){
  const n=r.rows.length,b=r.bins
  const volume=r.exits+'명'+(r.unresolved?' + 최대 '+r.unresolved+'명':'')
- $('stats').innerHTML=[['V8.1 실질 등수',ranks(r),'모집 '+r.seats+'명 기준'],['추가 이탈 필요',required(r),'표본 밖 추가 잔류 0명'],['현재 표본 등수',r.rank+'등','내 앞 '+n+'명'],['타 대학 이동 예상',volume,'최초합 '+b.first.length+' · 추합 '+b.wait.length]].map(([s,v,n])=>'<div class=stat><small>'+s+'</small><strong>'+v+'</strong><span>'+n+'</span></div>').join('')
- $('delta').textContent=(r.simulation?'가상 회차 · ':'')+conclusion(r)+(p?'　|　'+p.date+' 대비 진입 '+r.enter+'명 · 이탈 '+r.out+'명'+(p.point!==null&&r.point!==null?' · '+(p.point===r.point?'순위 유지':Math.abs(p.point-r.point)+'계단 '+(p.point>r.point?'상승':'하락')):''):'　|　첫 🔒 기준 기록')
+ $('stats').innerHTML=[['V8.1 실질 등수',ranks(r),'관측 표본 기준'],['V8.2 보정 등수',rank82(r,r.outside),r.outside.lo==null?'보정 자료 확인 필요':'미관측 가산 '+extra82(r.outside)],['현재 표본 등수',r.rank+'등','내 앞 '+n+'명'],['타 대학 이동 예상',volume,'최초합 '+b.first.length+' · 추합 '+b.wait.length]].map(([s,v,n])=>'<div class=stat><small>'+s+'</small><strong>'+v+'</strong><span>'+n+'</span></div>').join('')
+ $('stats').querySelectorAll('strong').forEach(el=>el.classList.toggle('longRank',el.textContent.length>7))
+ $('delta').textContent=(r.simulation?'가상 회차 · ':'')+'V8.1 기준 · '+conclusion(r)+(p?'　|　'+p.date+' 대비 진입 '+r.enter+'명 · 이탈 '+r.out+'명'+(p.point!==null&&r.point!==null?' · '+(p.point===r.point?'순위 유지':Math.abs(p.point-r.point)+'계단 '+(p.point>r.point?'상승':'하락')):''):'　|　첫 🔒 기준 기록')
  $('proof').textContent=r.rank+'등 − '+b.first.length+'명(최초합) − '+b.wait.length+'명(추합)'+(r.unresolved?' − 0~'+r.unresolved+'명(미정)':'')+' = '+ranks(r)
  $('mix').innerHTML=Object.entries(b).filter(([,v])=>v.length).map(([k,v])=>'<span class="'+k+'" style="flex:'+v.length+'" title="'+bucketNames[k]+' '+v.length+'명"></span>').join('')
  $('breakdown').innerHTML=Object.entries(b).filter(([k,v])=>v.length).map(([k,v])=>'<button class="bucket" data-b="'+k+'"><span><i class="'+k+'"></i>'+bucketNames[k]+' <b>'+v.length+'명</b></span><span>'+v.join(', ')+'등</span></button>').join('')
@@ -547,7 +551,7 @@ let max=Math.max(...r.d),peak=r.d.indexOf(max),step=Math.max(1,Math.ceil(r.d.len
 $('chart').innerHTML=r.d.map((v,j)=>'<div class="col '+(j<r.seats?'in':j===peak?'peak':'')+'" style="height:'+100*v/max+'%" title="'+(j+1)+'등 · '+pct(v)+'">'+(j===peak?'<b>'+pct(v)+'</b>':'')+'<span>'+((j+1)%step===0?j+1:'')+'</span></div>').join('')
 $('why').textContent='가장 가능성이 높은 순위는 '+(peak+1)+'등입니다. '+(r.rank>r.seats?r.seats+'등 이내에 들려면 외부 잔류자가 없을 때도 앞선 '+r.rows.length+'명 중 최소 '+(r.rank-r.seats)+'명이 이탈해야 합니다.':'현재 표본에서 이미 정원 안에 있습니다.')
 $('history').hidden=false
-table('dates',['기준일','등록순위 반영','더 필요한 이탈','표본 등수','진학사 예상 인원','예상선과 차이','정원','진입','이탈','정보 미상'],list.map((t,j)=>['<button aria-pressed="'+(i===j)+'" data-i="'+j+'">'+(j===0?"🔒 ":"")+esc(t.date)+(t.simulation?' (가상)':'')+'</button>',ranks(t),required(t),t.rank,t.accepted??'미확인',distance(t.gap),t.seats,j?t.enter:'—',j?t.out:'—',t.unknown]).reverse())
+table('dates',['기준일','V8.1 실질 등수','V8.2 보정 등수','추가 이탈 필요 (V8.1)','표본 등수','진학사 예상 인원','예상선과 차이','정원','진입','이탈','정보 미상'],list.map((t,j)=>['<button aria-pressed="'+(i===j)+'" data-i="'+j+'">'+(j===0?"🔒 ":"")+esc(t.date)+(t.simulation?' (가상)':'')+'</button>',ranks(t),rank82(t,t.outside),required(t),t.rank,t.accepted??'미확인',distance(t.gap),t.seats,j?t.enter:'—',j?t.out:'—',t.unknown]).reverse())
 showRows()}
 $('filters').onclick=e=>{if(e.target.dataset.i){filter=+e.target.dataset.i;showRows()}}
 $('dates').onclick=e=>{if(e.target.dataset.i){show(+e.target.dataset.i);window.scrollTo(0,0)}}
