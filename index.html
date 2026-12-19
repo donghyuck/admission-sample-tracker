@@ -1,11 +1,11 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=referrer content=no-referrer><meta name=robots content=noindex><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width, initial-scale=1"><title>V7.2 · 전남대 수의예 · 내 정시 리포트</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=referrer content=no-referrer><meta name=robots content=noindex><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width, initial-scale=1"><title>V7.3 · 전남대 수의예 · 내 정시 리포트</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192f46;font:15px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}main{max-width:1080px;margin:auto;padding:32px 24px 70px}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.5px}small,p{color:#52677c;font-size:14px}header small{color:#00786f;font-weight:700}section,details{margin-top:18px;background:white;border-radius:19px;padding:24px;border:1px solid #dee6ee}.hero{background:#102e47;color:white;border:none;padding:28px}.hero small{color:#c8dbea}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat strong{display:block;font-size:36px;letter-spacing:-1px}.stat:nth-child(-n+2) strong{color:#7be6d0}.stat span{font-size:13px;color:#d3e2f0}.sub{border-top:1px solid #365168;margin-top:22px;padding-top:16px}.hero p{color:#e2eef7}.pill,button{border:0;border-radius:9px;font:inherit;font-weight:600;background:#ebf1f7;color:#37536d;padding:7px 13px;font-size:14px}button{cursor:pointer}button[aria-pressed=true]{background:#086f68;color:white}button:hover{box-shadow:0 0 0 2px #71bcb1}nav{justify-content:flex-start;gap:5px}.chart{display:flex;height:160px;align-items:end;gap:4px;margin:26px 0 32px;border-bottom:1px solid #ccd9e6}.col{flex:1;position:relative;background:#a9bdd3;border-radius:5px 5px 0 0}.in{background:#0a9585}.peak{background:#375d8c}.col span,.col b{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}.col span{top:100%;padding-top:5px;color:#486277}.col b{bottom:100%;padding-bottom:3px}.teal{color:#00796d;font-weight:700}.legend{font-size:13px;color:#4f6880}.scroll{overflow:auto;max-height:540px;margin-top:14px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:left}th,td{padding:12px;border-bottom:1px solid #e7edf3}th{position:sticky;top:0;background:#edf3f8;color:#415972;z-index:1}tr:hover{background:#f3faf9}.track{display:inline-block;width:85px;height:7px;background:#e5edf3;margin-right:10px;border-radius:6px}.track i{display:block;height:100%;background:#14988a;border-radius:6px}summary{cursor:pointer;font-weight:650}details p,section>p{margin-top:10px}.muted{color:#61758a}#fresh{color:#995114}footer{margin-top:18px;text-align:center;font-size:13px;color:#50647a}
 @media(max-width:700px){main{padding:18px 12px}section,.hero,details{padding:16px}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:29px}h1{font-size:24px}.chart{gap:2px;height:125px}.col span{font-size:10px}.track{display:none}th,td{padding:9px}nav{gap:3px}button{font-size:13px;padding:7px 9px}}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.panel{min-width:0;background:#f6f9fc;border-radius:14px;padding:15px}.panel strong{display:block;font-size:18px;color:#00796d;margin:6px 0}#probval{color:#315ec4}.panel svg{width:100%;display:block;font-size:12px;fill:#51677b}.panel rect{cursor:pointer}.amber{color:#a25310}.panel p{margin:8px 0}.panel h3{margin:0;font-size:16px}@media(max-width:740px){.pair{grid-template-columns:1fr}.panel{padding:10px}.panel svg{font-size:14px}}
 .quick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.quick a{background:white;color:#145c64;border:1px solid #ccdfdf;border-radius:20px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14px}section,details{scroll-margin:14px}#guide li{margin:9px 0}#ref td,#ref th{padding:9px 7px}#ref .panel{min-width:0}#ref td:last-child{font-weight:600;color:#175e65}.tag{font-size:13px;color:#00695f;background:#e0f5ef;padding:5px 10px;border-radius:12px}
 </style>
-<main id="welcome"><section><small>정시 표본 분석기　/　V7.2</small><h1>전남대 수의예과</h1><p>첫 실행에만 개인 시작 파일을 선택하세요. 사진과 기록은 이 브라우저에서 처리합니다.</p><div class="panel" style="margin:18px 0"><h3>내 기록으로 시작</h3><p>파일 앱에 저장한 my-start.json을 선택하세요.</p><label style="display:inline-block;padding:12px 18px;background:#006b63;color:white;border-radius:10px;cursor:pointer">시작 파일 선택<input type=file hidden id=pickProfile></label><p role=alert id=problem></p></div><p>추가 앱이나 PC 연결이 필요 없습니다. 일반 Safari 탭으로 열고, 개인 정보 보호 브라우징에서는 저장 데이터가 사라질 수 있습니다.</p><button id=tryout>가상 표본으로 둘러보기</button></section></main><main id=analysis hidden><div class=line><span class=tag id=identity></span><button id=forget>이 기기 기록 지우기</button></div><header><div><small>2027학년도 정시　·　나군　/　V7.2</small><h1>전남대 수의예과</h1><p>내 환산점수 <span class=myscore></span>점　·　모집 <span id=seats>16</span>명</p></div><div id=stamp class=pill></div></header>
+<main id="welcome"><section><small>정시 표본 분석기　/　V7.3</small><h1>전남대 수의예과</h1><p>첫 실행에만 개인 시작 파일을 선택하세요. 사진과 기록은 이 브라우저에서 처리합니다.</p><div class="panel" style="margin:18px 0"><h3>내 기록으로 시작</h3><p>파일 앱에 저장한 my-start.json을 선택하세요.</p><label style="display:inline-block;padding:12px 18px;background:#006b63;color:white;border-radius:10px;cursor:pointer">시작 파일 선택<input type=file hidden id=pickProfile></label><p role=alert id=problem></p></div><p>추가 앱이나 PC 연결이 필요 없습니다. 일반 Safari 탭으로 열고, 개인 정보 보호 브라우징에서는 저장 데이터가 사라질 수 있습니다.</p><button id=tryout>가상 표본으로 둘러보기</button></section></main><main id=analysis hidden><div class=line><span class=tag id=identity></span><button id=forget>이 기기 기록 지우기</button></div><header><div><small>2027학년도 정시　·　나군　/　V7.3</small><h1>전남대 수의예과</h1><p>내 환산점수 <span class=myscore></span>점　·　모집 <span id=seats>16</span>명</p></div><div id=stamp class=pill></div></header>
 <style>
 #iphone p{margin:8px 0}#iphone button{margin:6px 0}#iphone input,#record{width:100%;font-size:16px}#record{height:78px}#trialInfo{white-space:pre-line;overflow-wrap:anywhere;color:#006957}#draftStatus{display:block}#iphone{overflow:hidden}body{padding-bottom:env(safe-area-inset-bottom)}#editor{max-height:none}.entry{border-radius:10px;padding:10px 3px}#commit{min-height:46px}
 </style><section id=iphone><div class=line><h2>Safari · 기기 내 분석</h2><span class=tag>기기에서만 처리</span></div><p id=storeInfo>이 문구가 계속 보이면 Safari에서 다시 열어 주세요.</p>
@@ -577,7 +577,7 @@ function plot(id,i,kind){
  if(path)svg+='<path fill="none" stroke="'+color+'" stroke-width="2.6" '+(dash?'stroke-dasharray="6 4"':'')+' d="'+path+'"/>'
  arr.forEach((v,j)=>{if(v===null)return;svg+='<circle cx="'+X(j)+'" cy="'+Y(v)+'" r="'+(j===i?5:3)+'" fill="'+color+'" stroke="white"/>'})
  }
- list.forEach((t,j)=>{let left=j?(X(j-1)+X(j))/2:38,right=j<n-1?(X(j)+X(j+1))/2:430;svg+='<rect data-j="'+j+'" x="'+left+'" width="'+(right-left)+'" height="184" fill="transparent"><title>V7.2 · '+t.date+' · '+(values[j]===null?'보류':fmt(values[j])+unit)+(prob?'':rawRank?' · 예상 합격 '+(ref[j]===null?'미확인':ref[j]+'명'):' · 모집 '+ref[j]+'명')+'</title></rect>'})
+ list.forEach((t,j)=>{let left=j?(X(j-1)+X(j))/2:38,right=j<n-1?(X(j)+X(j+1))/2:430;svg+='<rect data-j="'+j+'" x="'+left+'" width="'+(right-left)+'" height="184" fill="transparent"><title>V7.3 · '+t.date+' · '+(values[j]===null?'보류':fmt(values[j])+unit)+(prob?'':rawRank?' · 예상 합격 '+(ref[j]===null?'미확인':ref[j]+'명'):' · 모집 '+ref[j]+'명')+'</title></rect>'})
  $(id).innerHTML=svg+'</svg>';$(id).onclick=e=>{if(e.target.dataset.j!==undefined)show(+e.target.dataset.j)}
 }
 function trends(i){
@@ -648,7 +648,7 @@ function cuts(i){
  let last=-100
  list.forEach((t,j)=>{if(j===i||(Math.abs(x(j)-x(i))>55&&x(j)-last>55)){s+='<text x="'+x(j)+'" y="181" text-anchor="middle">'+t.date.slice(5).replace('-','/')+'</text>';last=x(j)}
  let left=j?(x(j-1)+x(j))/2:42,right=j===list.length-1?445:(x(j)+x(j+1))/2
- s+='<rect x="'+left+'" width="'+(right-left)+'" height="190" fill="transparent" data-j="'+j+'"><title>V7.2 · '+t.date+' 최초 '+signed(t.firstGap)+' / 최종 '+signed(t.finalGap)+'</title></rect>'})
+ s+='<rect x="'+left+'" width="'+(right-left)+'" height="190" fill="transparent" data-j="'+j+'"><title>V7.3 · '+t.date+' 최초 '+signed(t.firstGap)+' / 최종 '+signed(t.finalGap)+'</title></rect>'})
  $('cutplot').innerHTML=s+'</svg>'; $('cutplot').onclick=e=>{if(e.target.dataset.j!==undefined)show(+e.target.dataset.j)}
 }
 
@@ -724,7 +724,7 @@ function readDigits(ctx,b){
  return /^9\d\d(\.\d{1,3})?$/.test(out)?out:''
 }
 const flat=s=>s.replace(/\s/g,'')
-function scan(lines,ctx,type){
+async function scan(lines,ctx,type){
  let ls=lines.map(b=>({...b,k:flat(b.s),num:type==='detail'?'':readDigits(ctx,b)}))
  let ranks=ls.filter(b=>/^\d{1,3}등/.test(b.k))
  if(type==='list'){
@@ -753,19 +753,34 @@ function scan(lines,ctx,type){
  }
  let rank=+(ranks[0]?.k.match(/^\d+/)?.[0]||0),units={}
  let rows=ls.filter(b=>/^[가나다]$/.test(b.k))
+ const header=ls.find(v=>v.k.includes('합불여부'))
+ const sample=ls.find(v=>/^(최초합격|추가합격|불합격)$/.test(v.k)&&rows.some(b=>Math.abs(b.y-v.y)<b.h))
+ const anchor=header||sample
  for(let b of rows){
  let other=ls.filter(v=>v.x>b.x&&Math.abs(v.y-b.y)<b.h*1.48).sort((a,c)=>a.x-c.x)
  let pref=other.filter(v=>/^[123]$/.test(v.k)).at(-1)
  let status=other.filter(v=>/합격|함격|추합|불합|최초|추가|불함/.test(v.k)).at(-1)
  let text=status?.k||'',result=/추.*불|or/i.test(text)?'경':/최/.test(text)?'최':/추/.test(text)?'추':/불/.test(text)?'불':''
- let name=other.filter(v=>v!==pref&&v!==status&&(!status||v.x<status.x)).sort((a,c)=>Math.abs(a.y-c.y)>b.h*.5?a.y-c.y:a.x-c.x).map(v=>v.s).join(' ')
- units[b.k]=[name,result,pref?.k||(status?readPref(ctx,status):'')]
+ const center=anchor?anchor.x+anchor.w/2:null
+ const bound=center&&center>b.x+7*b.h?center-2.6*b.h:null
+ if(bound&&!result){
+  let tile=document.createElement('canvas'),g=tile.getContext('2d'),h=b.h
+  tile.width=340;tile.height=108;g.fillStyle='white';g.fillRect(0,0,340,108)
+  g.drawImage(ctx.canvas,center-2.6*h,b.y-.87*h,5.2*h,1.74*h,14,2,312,104)
+  try{
+   await worker.setParameters({tessedit_pageseg_mode:'7'})
+   const word=flat((await worker.recognize(tile)).data.text)
+   result=/추.*불|or/i.test(word)?'경':/최초/.test(word)?'최':/추가/.test(word)?'추':/불[합함]/.test(word)?'불':''
+  }finally{await worker.setParameters({tessedit_pageseg_mode:'11'})}
+ }
+ let name=other.filter(v=>(!bound||v.x+v.w/2<bound)&&v!==pref&&v!==status&&(!status||v.x<status.x)).sort((a,c)=>Math.abs(a.y-c.y)>b.h*.5?a.y-c.y:a.x-c.x).map(v=>v.s).join(' ')
+ units[b.k]=[name,result,pref?.k||(status?readPref(ctx,status):'')||(bound?readPref(ctx,{x:center,w:2.1*b.h,h:b.h,y:b.y},Math.min(ctx.canvas.width,center+7.4*b.h)):(status?readPref(ctx,status):''))]
  }
  return {rank,units}
 }
 
-function readPref(ctx,b){
- let h=Math.max(12,Math.round(b.h)),x=Math.round(b.x+b.w+h*.55),w=ctx.canvas.width-x
+function readPref(ctx,b,end=ctx.canvas.width){
+ let h=Math.max(12,Math.round(b.h)),x=Math.round(b.x+b.w+h*.55),w=Math.round(end)-x
  if(w<10)return ''
  let pix=ctx.getImageData(x,Math.round(b.y-h*.75),w,h*1.5|0).data,points=[]
  for(let i=0;i<w;i++)for(let j=0;j<(h*1.5|0);j++)if(pix[4*(j*w+i)+1]<136)points.push([i,j])
@@ -856,7 +871,7 @@ $('images').onchange=async()=>{
  let ctx=await loadImage(f);p.img=URL.createObjectURL(f);photos.push(p)
  let timer,lines
  try{lines=await Promise.race([recognize(ctx.canvas),new Promise((_,rej)=>timer=setTimeout(()=>rej(Error('처리 시간 초과')),60000))])}finally{clearTimeout(timer)}
- let v=scan(lines,ctx,kind)
+ let v=await scan(lines,ctx,kind)
  ctx.canvas.width=1;ctx.canvas.height=1;p.text=lines.map(l=>l.s).join(' ')
  if(kind==='list'){
  let notes=[]
@@ -974,10 +989,13 @@ async function trial(file){
  let ctx=await loadImage(file)
  t.textContent='사진을 읽는 중입니다. 이 화면에서 기다려 주세요.'
  let lines=await Promise.race([recognize(ctx.canvas),new Promise((_,fail)=>timer=setTimeout(()=>fail(Error('시간 초과')),60000))])
- let v=scan(lines,ctx,'detail'),a=list[0],valid=Number.isFinite(a.mean)&&Number.isFinite(a.prob)
+ let v=await scan(lines,ctx,'detail'),a=list[0],valid=Number.isFinite(a.mean)&&Number.isFinite(a.prob)
  let units=Object.entries(v.units).map(([k,[u,b,p]])=>k+'군 '+u+' · '+(labels[b]||'확인 필요')+' · '+(p||'?')+'순위')
  let ok=v.rank===7&&groups.every((g,i)=>v.units[g]?.[1]===['추','최','불'][i]&&+v.units[g]?.[2]===i+1)
- t.textContent=(file.name==='example.png'?(ok?'예시 등수·합불·순위 인식 성공':'예시 인식 결과를 확인하세요'):'사진 인식 결과')+'\n'+(v.rank||'?')+'등\n'+(units.join('\n')||'표가 보이도록 캡처하거나 상세 화면에서 직접 보정하세요.')+'\n12월 18일 기준 계산 '+(valid?'정상 · '+fmt(a.mean)+'등 / '+pct(a.prob):'확인 필요')+'\n실제 회차에 저장하지 않았습니다.'
+ const checks=Object.values(v.units),order=checks.map(z=>Number(z[2])).sort()
+ const complete=v.rank&&v.units.나&&checks.every(([name,state],i)=>name&&state&&order[i]===i+1)
+ t.style.color=complete?'#006957':'#a0441c'
+ t.textContent=(file.name==='example.png'?(ok?'예시 등수·합불·순위 인식 성공':'예시 인식 결과를 확인하세요'):complete?'사진 인식 완료 · 원본과 대조하세요':'사진 인식 일부 누락 · 원본 확인 필요')+'\n'+(v.rank||'?')+'등\n'+(units.join('\n')||'표가 보이도록 캡처하거나 상세 화면에서 직접 보정하세요.')+'\n\n기존 기록 계산 (사진과 별개) · '+(valid?'정상 · '+fmt(a.mean)+'등 / '+pct(a.prob):'확인 필요')+'\n실제 회차에 저장하지 않았습니다.'
  }catch(e){t.textContent='사진 인식 실패 · JavaScript와 WebAssembly 실행이 가능한 앱인지 확인하세요. '+e.message}
  finally{clearTimeout(timer);busy=false}
 }
