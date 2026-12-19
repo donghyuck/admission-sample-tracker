@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=referrer content=no-referrer><meta name=robots content=noindex><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'none'; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width, initial-scale=1">학과별 정시 분석기 · V8.1</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=referrer content=no-referrer><meta name=robots content=noindex><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'none'; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width, initial-scale=1">학과별 정시 분석기 · V8.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192f46;font:15px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}main{max-width:1080px;margin:auto;padding:32px 24px 70px}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.5px}small,p{color:#52677c;font-size:14px}header small{color:#00786f;font-weight:700}section,details{margin-top:18px;background:white;border-radius:19px;padding:24px;border:1px solid #dee6ee}.hero{background:#102e47;color:white;border:none;padding:28px}.hero small{color:#c8dbea}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat strong{display:block;font-size:36px;letter-spacing:-1px}.stat:nth-child(-n+2) strong{color:#7be6d0}.stat span{font-size:13px;color:#d3e2f0}.sub{border-top:1px solid #365168;margin-top:22px;padding-top:16px}.hero p{color:#e2eef7}.pill,button{border:0;border-radius:9px;font:inherit;font-weight:600;background:#ebf1f7;color:#37536d;padding:7px 13px;font-size:14px}button{cursor:pointer}button[aria-pressed=true]{background:#086f68;color:white}button:hover{box-shadow:0 0 0 2px #71bcb1}nav{justify-content:flex-start;gap:5px}.chart{display:flex;height:160px;align-items:end;gap:4px;margin:26px 0 32px;border-bottom:1px solid #ccd9e6}.col{flex:1;position:relative;background:#a9bdd3;border-radius:5px 5px 0 0}.in{background:#0a9585}.peak{background:#375d8c}.col span,.col b{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}.col span{top:100%;padding-top:5px;color:#486277}.col b{bottom:100%;padding-bottom:3px}.teal{color:#00796d;font-weight:700}.legend{font-size:13px;color:#4f6880}.scroll{overflow:auto;max-height:540px;margin-top:14px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:left}th,td{padding:12px;border-bottom:1px solid #e7edf3}th{position:sticky;top:0;background:#edf3f8;color:#415972;z-index:1}tr:hover{background:#f3faf9}.track{display:inline-block;width:85px;height:7px;background:#e5edf3;margin-right:10px;border-radius:6px}.track i{display:block;height:100%;background:#14988a;border-radius:6px}summary{cursor:pointer;font-weight:650}details p,section>p{margin-top:10px}.muted{color:#61758a}#fresh{color:#995114}footer{margin-top:18px;text-align:center;font-size:13px;color:#50647a}
 @media(max-width:700px){main{padding:18px 12px}section,.hero,details{padding:16px}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:29px}h1{font-size:24px}.chart{gap:2px;height:125px}.col span{font-size:10px}.track{display:none}th,td{padding:9px}nav{gap:3px}button{font-size:13px;padding:7px 9px}}
@@ -9,7 +9,7 @@
 #home,#analysis{max-width:1080px;margin:auto}#home{max-width:720px}#home h1{font-size:29px;margin:8px 0}#home p{line-height:1.7}#home button,#newPick,#morePick{padding:12px 16px}#newPick,#morePick{display:inline-block;border-radius:10px;background:#00695f;color:white;cursor:pointer;font-weight:650;margin:14px 0}#choose{display:flex;flex-direction:column;gap:8px}#choose button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;text-align:left;background:#eef6f6}#choose span{color:#44616d;font-weight:400}#home small{letter-spacing:.03em}#home #notice,#errors{color:#9c361a;white-space:pre-line}#home pre{overflow:auto;font-size:12px;background:#edf3f6;padding:12px;border-radius:12px}#okNew{background:#00695f;color:white}#preview{white-space:pre-line}#uploadFirst{margin-top:20px}.btn{cursor:pointer}#analysis h1{overflow-wrap:anywhere}#analysis button{margin:3px}#analysis #switcher{margin:0}#schoolbar{margin:12px 0 0}#home header{display:block}#home header p{color:#cce2e7}#home header small{color:#86e7d7}#analysis #protected{background:#d9f0e6}.weight{font-weight:700}
 </style>
 <main id=home>
-<header><small>정시 · 표본 분석기　/　V8.1</small><h1>학과별 정시 분석</h1><p>학과를 선택하거나 첫 회차 파일로 시작하세요.</p></header>
+<header><small>정시 · 표본 분석기　/　V8.2</small><h1>학과별 정시 분석</h1><p>학과를 선택하거나 첫 회차 파일로 시작하세요.</p></header>
 <section id=stored hidden><h2>이 기기에 저장한 학과</h2><div id=choose></div></section>
 <section id=uploadFirst><h2>새 학과 시작하기</h2><p>첫 회차의 대학·학과명이 분석기 이름이 됩니다. 등록 후에는 첫 회차를 삭제하거나 다른 날짜로 바꿀 수 없습니다.</p>
 <label id=newPick>첫 회차 또는 학과 백업 선택<input hidden type=file id=pickProfile accept=".json,application/json"></label>
@@ -22,8 +22,26 @@
 html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;background:#fff0eb}#record{width:100%}#testFlag{color:#8a4904;font-weight:bold}#roundAdd button,#remove{margin-top:8px}#diff td:nth-child(3){min-width:240px;white-space:pre-line}#mix{display:flex;gap:3px;height:14px;border-radius:6px;overflow:hidden;margin:15px 0}.first{background:#006757}.wait{background:#37b5a3}.border{background:#b55d00}.missing{background:#aaa}.locked{background:#455a74}.possible{background:#90a7bd}.bucket{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-radius:0;border-bottom:1px solid #dfebef;background:none;text-align:right;font-size:14px}.bucket span:first-child{flex-shrink:0}.bucket i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.bucket b{color:#102e47}.bucket span+span{font-weight:400}.panel p{font-size:14px}#proof{font-weight:650;color:#00695f}.block{margin-top:18px}.stats{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:clamp(24px,4vw,36px)}.stat{min-width:0}.panel strong{font-size:18px}.hero .sub{color:#e6f6fa}.bucket:hover{background:#f2faf8}.scroll:empty{margin:0}#stats small{font-size:14px}#stamp{font-size:13px}#matrix td:not(:first-child){text-align:right}#analysis header{padding-top:16px}#testFlag:empty{margin:0}#samples td:last-child{white-space:normal;min-width:190px}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.stat strong{font-size:25px}.stat span{font-size:12px}.bucket{font-size:13px}#stats small{font-size:13px}}
 </style>
-<section class=hero><div class=stats id=stats></div><div id=delta class=sub></div></section>
-<div class=quick><a href="#roundAdd">회차 추가</a><a href="#watch">이동 근거</a><a href="#timeline">추이</a><a href="#track">자동 보정</a><a href="#guide">캡처 목록</a><a href="#history">기록</a><a href="#samples">표본</a><a href="#ref">성적</a><a href="#legacy">확률 모형</a></div>
+<style>
+#variants82{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+#variants82 div{padding:15px;border-radius:12px;background:#eff4f9;display:grid;align-content:start;gap:4px}
+#variants82 div:nth-child(2){background:#dff6ef;color:#006457}
+#variants82 strong{font-size:clamp(20px,2.2vw,26px)}
+#outside82 details{padding:12px;margin:10px 0 0}
+@media(max-width:720px){#variants82{grid-template-columns:1fr}#variants82 div{grid-template-columns:1fr auto;align-items:center;padding:10px 12px}#variants82 strong{grid-column:2;grid-row:1/3}#variants82 small{font-size:13px}}
+</style><section class=hero><div class=stats id=stats></div><div id=delta class=sub></div></section>
+<div class=quick><a href="#roundAdd">회차 추가</a><a href="#outside82">미관측 보정</a><a href="#watch">이동 근거</a><a href="#timeline">추이</a><a href="#track">자동 보정</a><a href="#guide">캡처 목록</a><a href="#history">기록</a><a href="#samples">표본</a><a href="#ref">성적</a><a href="#legacy">확률 모형</a></div>
+<section id=outside82>
+<div class=line><h2>미관측 최초합격자 보정</h2><span class=tag>V8.2 · 별도 시나리오</span></div>
+<p id=origin82></p>
+<div id=variants82></div>
+<p id=reason82></p><small>소수 등수는 평균 잔류 인원을 더한 계산값입니다. 실제 합격 순번이나 합격 확률을 뜻하지 않습니다.</small>
+<details><summary>산식과 해석</summary>
+<p>모집 정원에서 진학사 표본 내 최초합 예상 인원을 뺀 차이를 표본 밖 최초합 인원으로 가정합니다. 최종합 예상 인원은 충원을 포함해 이 계산에 쓰지 않습니다.</p>
+<p>상위 최초합 예상자 중 더 선호하는 대학에 최초합·추합할 것으로 예측된 사람을 뺀 비율을 사용합니다. 경계와 상세 미확인은 전원 이동한 경우와 전원 잔류한 경우를 따로 계산합니다. 표본 밖 최초합 추정 인원이 모두 남는 경우도 별도로 표시합니다.</p>
+<p>정원과 예상 인원의 차이에는 진학사의 보수적 판단도 포함될 수 있습니다. 표본 밖 지원자의 선호가 같다는 보장은 없으며, 최초합권 밖의 추가 경쟁자는 포함하지 않습니다. V8.1의 계산·자동 보정에는 이 값을 더하지 않습니다.</p></details>
+<details><summary>날짜별 보정값 비교</summary><div id=log82 class=scroll></div><small>선택한 날짜까지의 실제 회차만 표시합니다. 가상 회차는 제외합니다.</small></details>
+</section>
 <section id=roundAdd><div class=line><h2>이 학과의 새 회차 JSON 추가</h2><span class=tag>기존 기록 유지</span></div><p>분석받은 날짜별 파일을 선택하고 날짜와 인원을 확인하세요. 이미 저장된 날짜는 덮어쓰지 않습니다.</p><label style="display:inline-block;background:#00695f;color:white;padding:10px 14px;border-radius:10px;cursor:pointer">회차 파일 선택<input type=file id=roundFile accept=".json,application/json" hidden></label><p role=status style="white-space:pre-line;font-weight:600" id=roundMessage></p><div id=roundButtons hidden><button id=roundApply style="background:#00695f;color:white">이 회차만 추가</button> <button id=roundCancel>취소</button></div><div id=roundPanel><p id=testFlag></p><button id=remove hidden></button></div><p id=storeInfo></p></section>
 <details><summary>이 학과 기록 백업</summary><p>기준일과 추가 회차를 한 파일에 저장합니다. 브라우저 데이터가 삭제되면 보호된 기록도 사라질 수 있으니 백업 파일을 보관하세요. 학과 전환 화면에서 백업 파일을 선택하면 같은 학과의 빠진 회차만 복원합니다.</p><button id=backup>학과 전체 백업</button></details><section id=watch><div class=line><h2>누가 다른 대학으로 이동할까?</h2><span class=tag>상위 표본 전원 지원 가정</span></div>
 <p id=proof></p><div id=mix></div>
@@ -170,7 +188,7 @@ try{readList();selected=sessionStorage.getItem(prefix+'selected');firstFile=sele
 if(firstFile){
  const profile=makeProfile(firstFile),base=profile.date,raw=profile.raw,key=laterKey(selected),target=groups.indexOf(firstFile.group),targetCol=3+target*3,defaults={rate:100,weight:50,extra:0,seats:profile.seats}
  $('schoolName').textContent=titleOf(firstFile);document.title=titleOf(firstFile)+' · 정시 분석기'
- $('meta').textContent=describe(firstFile)+' · V8.1 범용'
+ $('meta').textContent=describe(firstFile)+' · V8.2 범용'
  $('protected').textContent='🔒 '+base+' 기준일 보호'
  $('switcher').onclick=()=>{sessionStorage.removeItem(prefix+'selected');location.reload()}
  const toEntry=x=>convert(x,firstFile,false)
@@ -263,7 +281,7 @@ function preferred(t){
 function renderMain(r,p){
  const n=r.rows.length,b=r.bins
  const volume=r.exits+'명'+(r.unresolved?' + 최대 '+r.unresolved+'명':'')
- $('stats').innerHTML=[['등록순위 반영 등수',ranks(r),'모집 '+r.seats+'명 기준'],['추가 이탈 필요',required(r),'표본 밖 추가 잔류 0명'],['현재 표본 등수',r.rank+'등','내 앞 '+n+'명'],['타 대학 이동 예상',volume,'최초합 '+b.first.length+' · 추합 '+b.wait.length]].map(([s,v,n])=>'<div class=stat><small>'+s+'</small><strong>'+v+'</strong><span>'+n+'</span></div>').join('')
+ $('stats').innerHTML=[['V8.1 실질 등수',ranks(r),'모집 '+r.seats+'명 기준'],['추가 이탈 필요',required(r),'표본 밖 추가 잔류 0명'],['현재 표본 등수',r.rank+'등','내 앞 '+n+'명'],['타 대학 이동 예상',volume,'최초합 '+b.first.length+' · 추합 '+b.wait.length]].map(([s,v,n])=>'<div class=stat><small>'+s+'</small><strong>'+v+'</strong><span>'+n+'</span></div>').join('')
  $('delta').textContent=(r.simulation?'가상 회차 · ':'')+conclusion(r)+(p?'　|　'+p.date+' 대비 진입 '+r.enter+'명 · 이탈 '+r.out+'명'+(p.point!==null&&r.point!==null?' · '+(p.point===r.point?'순위 유지':Math.abs(p.point-r.point)+'계단 '+(p.point>r.point?'상승':'하락')):''):'　|　첫 🔒 기준 기록')
  $('proof').textContent=r.rank+'등 − '+b.first.length+'명(최초합) − '+b.wait.length+'명(추합)'+(r.unresolved?' − 0~'+r.unresolved+'명(미정)':'')+' = '+ranks(r)
  $('mix').innerHTML=Object.entries(b).filter(([,v])=>v.length).map(([k,v])=>'<span class="'+k+'" style="flex:'+v.length+'" title="'+bucketNames[k]+' '+v.length+'명"></span>').join('')
@@ -397,7 +415,7 @@ function plot(id,i,kind){
  if(path)svg+='<path fill="none" stroke="'+color+'" stroke-width="2.6" '+(dash?'stroke-dasharray="6 4"':'')+' d="'+path+'"/>'
  arr.forEach((v,j)=>{if(v===null)return;svg+='<circle cx="'+X(j)+'" cy="'+Y(v)+'" r="'+(j===i?5:3)+'" fill="'+color+'" stroke="white"/>'})
  }
- list.forEach((t,j)=>{let left=j?(X(j-1)+X(j))/2:38,right=j<n-1?(X(j)+X(j+1))/2:430;svg+='<rect data-j="'+j+'" x="'+left+'" width="'+(right-left)+'" height="184" fill="transparent"><title>V8.1 · '+t.date+' · '+(values[j]===null?'보류':fmt(values[j])+unit)+(prob?'':rawRank?' · 예상 합격 '+(ref[j]===null?'미확인':ref[j]+'명'):' · 모집 '+ref[j]+'명')+'</title></rect>'})
+ list.forEach((t,j)=>{let left=j?(X(j-1)+X(j))/2:38,right=j<n-1?(X(j)+X(j+1))/2:430;svg+='<rect data-j="'+j+'" x="'+left+'" width="'+(right-left)+'" height="184" fill="transparent"><title>V8.2 · '+t.date+' · '+(values[j]===null?'보류':fmt(values[j])+unit)+(prob?'':rawRank?' · 예상 합격 '+(ref[j]===null?'미확인':ref[j]+'명'):' · 모집 '+ref[j]+'명')+'</title></rect>'})
  $(id).innerHTML=svg+'</svg>';$(id).onclick=e=>{if(e.target.dataset.j!==undefined)show(graph.global(+e.target.dataset.j))}
 }
 function trends(i){
@@ -429,6 +447,7 @@ const mine=profile.mine,score=n=>Number.isFinite(n)?numberText(n):'미확인',si
 fillCuts();function fillCuts(){for(let r of list){
  const data=r.date===base?profile:db.find(t=>t.date===r.date)
  for(const k of ['first','firstCut','finalCut','firstAvg','finalAvg'])r[k]=Number.isFinite(data?.[k])?data[k]:null
+ r.outside=outside82(r)
  for(const k of ['first','final'])r[k+'Gap']=r[k+'Cut']===null?null:(mine-Math.round(r[k+'Cut']*scale))/scale
 }
 }
@@ -462,7 +481,7 @@ function cuts(i){
  let last=-100
  list.forEach((t,j)=>{if(j===i||(Math.abs(x(j)-x(i))>55&&x(j)-last>55)){s+='<text x="'+x(j)+'" y="181" text-anchor="middle">'+t.date.slice(5).replace('-','/')+'</text>';last=x(j)}
  let left=j?(x(j-1)+x(j))/2:42,right=j===list.length-1?445:(x(j)+x(j+1))/2
- s+='<rect x="'+left+'" width="'+(right-left)+'" height="190" fill="transparent" data-j="'+j+'"><title>V8.1 · '+t.date+' 최초 '+signed(t.firstGap)+' / 최종 '+signed(t.finalGap)+'</title></rect>'})
+ s+='<rect x="'+left+'" width="'+(right-left)+'" height="190" fill="transparent" data-j="'+j+'"><title>V8.2 · '+t.date+' 최초 '+signed(t.firstGap)+' / 최종 '+signed(t.finalGap)+'</title></rect>'})
  $('cutplot').innerHTML=s+'</svg>'; $('cutplot').onclick=e=>{if(e.target.dataset.j!==undefined)show(graph.global(+e.target.dataset.j))}
 }
 
@@ -473,7 +492,46 @@ function compare63(i){
  if(r.accepted>0)for(let j=r.accepted-1;j<scores.length-1;j++){let gap=scores[j]-scores[j+1];if(gap>best){best=gap;n=j+1}}
  $('space').textContent=n?n+'등 '+score(scores[n-1]/scale)+'점 → '+(n+1)+'등 '+score(scores[n]/scale)+'점 · '+score(best/scale)+'점 차이':'비교할 구간 없음'
 }
-function show(i){cuts(i);compare63(i);
+// Derived exclusively from this snapshot. No writes to saved source data.
+function outside82(r){
+ const f=r.first,s=r.seats
+ if(!Number.isInteger(f)||f<0||f>s||(r.accepted!=null&&f>r.accepted))
+  return {note:'최초합 예상 인원이 없거나 정원·최종합 인원과 맞지 않아 보정을 보류합니다.'}
+ const gap=s-f
+ if(!gap)return {gap,lo:0,hi:0,note:'정원과 최초합 예상 인원이 같아 이 방식의 가산값은 0명입니다.'}
+ if(!f||f>=r.rank)return {gap,note:!f?'최초합 예상자가 없어 잔류율 계산을 보류합니다.':'최초합 구간에 본인이 포함되어 외부 최초합 예상자가 모두 내 앞이라고 볼 수 없습니다. 등수 보정을 보류합니다.'}
+ let sure=0,maybe=0
+ for(const t of r.rows.slice(0,f)){
+  if(['missing','border'].includes(t.bucket))maybe++
+  else if(!eligible(t.bucket))sure++
+ }
+ return {gap,lo:gap*sure/f,hi:gap*(sure+maybe)/f,sure,maybe}
+}
+const num82=n=>String(Math.round((n+1e-9)*100)/100)
+const range82=(a,b,unit)=>span(num82(a),num82(b))+unit
+const extra82=m=>m.lo==null?'보류':range82(m.lo,m.hi,'명')
+const rank82=(r,m)=>m.lo==null?'보류':range82(r.best+m.lo,r.worst+m.hi,'등')
+function show82(i){
+ const r=list[i],m=r.outside,p=earlier(i)?.outside
+ const available=m.lo!=null
+ const full=available?range82(r.best+m.gap,r.worst+m.gap,'등'):'보류'
+ const delta=available&&p?.lo!=null?' · 직전 실제 회차 가산 '+extra82(p):''
+ $('origin82').textContent=r.date+(r.simulation?' 가상':'')+' · '+(m.gap==null?'산정 보류':'정원 '+r.seats+'명 − 최초합 예상 '+r.first+'명 = '+m.gap+'명 차이')+delta
+ const rate=m.sure==null?'':range82(100*m.sure/r.first,100*(m.sure+m.maybe)/r.first,'%')
+ $('reason82').textContent=m.note||('1~'+r.first+'등 중 잔류 예상 '+range82(m.sure,m.sure+m.maybe,'명')+' · 잔류율 '+rate+' · 가산 '+extra82(m))
+ const gapText=(a,b)=>a>r.seats?'정원 밖 '+range82(a-r.seats,b-r.seats,'명'):b<=r.seats?'정원 내 · 여유 '+range82(r.seats-b,r.seats-a,'명'):'정원 경계'
+ const cards=[
+ ['V8.1 관측 표본',ranks(r),gapText(r.best,r.worst)],
+ ['잔류율 반영',rank82(r,m),available?gapText(r.best+m.lo,r.worst+m.hi):'자료 확인 필요'],
+ ['외부 전원 잔류',full,available?gapText(r.best+m.gap,r.worst+m.gap):'계산 제외']]
+ $('variants82').innerHTML=cards.map(([label,value,desc])=>'<div><small>'+label+'</small><strong>'+value+'</strong><small>'+desc+'</small></div>').join('')
+ table('log82',['날짜','정원','최초합','차이','V8.1','가산','잔류율 반영','외부 전원 잔류'],series(i).reverse().map(t=>{
+ const q=t.outside
+ return [t.date,t.seats,t.first??'—',q.gap??'—',ranks(t),extra82(q),rank82(t,q),q.lo==null?'보류':range82(t.best+q.gap,t.worst+q.gap,'등')]
+ }))
+}
+
+function show(i){show82(i);cuts(i);compare63(i);
 compareNew(i);current=i;filter=0;let r=list[i],p=earlier(i),gap=r.mean-r.seats;showModel(r)
 $('seats').textContent=r.seats
 let first=i===0?profile.first:db.find(t=>t.date===r.date)?.first
