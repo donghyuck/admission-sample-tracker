@@ -1,28 +1,30 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=referrer content=no-referrer><meta name=robots content=noindex><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'none'; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width, initial-scale=1"><title>V8.0 · 전남대 수의예 · 내 정시 리포트</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=referrer content=no-referrer><meta name=robots content=noindex><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'none'; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width, initial-scale=1"><title>V8.1 · 전남대 수의예 · 내 정시 리포트</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192f46;font:15px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}main{max-width:1080px;margin:auto;padding:32px 24px 70px}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.5px}small,p{color:#52677c;font-size:14px}header small{color:#00786f;font-weight:700}section,details{margin-top:18px;background:white;border-radius:19px;padding:24px;border:1px solid #dee6ee}.hero{background:#102e47;color:white;border:none;padding:28px}.hero small{color:#c8dbea}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat strong{display:block;font-size:36px;letter-spacing:-1px}.stat:nth-child(-n+2) strong{color:#7be6d0}.stat span{font-size:13px;color:#d3e2f0}.sub{border-top:1px solid #365168;margin-top:22px;padding-top:16px}.hero p{color:#e2eef7}.pill,button{border:0;border-radius:9px;font:inherit;font-weight:600;background:#ebf1f7;color:#37536d;padding:7px 13px;font-size:14px}button{cursor:pointer}button[aria-pressed=true]{background:#086f68;color:white}button:hover{box-shadow:0 0 0 2px #71bcb1}nav{justify-content:flex-start;gap:5px}.chart{display:flex;height:160px;align-items:end;gap:4px;margin:26px 0 32px;border-bottom:1px solid #ccd9e6}.col{flex:1;position:relative;background:#a9bdd3;border-radius:5px 5px 0 0}.in{background:#0a9585}.peak{background:#375d8c}.col span,.col b{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}.col span{top:100%;padding-top:5px;color:#486277}.col b{bottom:100%;padding-bottom:3px}.teal{color:#00796d;font-weight:700}.legend{font-size:13px;color:#4f6880}.scroll{overflow:auto;max-height:540px;margin-top:14px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:left}th,td{padding:12px;border-bottom:1px solid #e7edf3}th{position:sticky;top:0;background:#edf3f8;color:#415972;z-index:1}tr:hover{background:#f3faf9}.track{display:inline-block;width:85px;height:7px;background:#e5edf3;margin-right:10px;border-radius:6px}.track i{display:block;height:100%;background:#14988a;border-radius:6px}summary{cursor:pointer;font-weight:650}details p,section>p{margin-top:10px}.muted{color:#61758a}#fresh{color:#995114}footer{margin-top:18px;text-align:center;font-size:13px;color:#50647a}
 @media(max-width:700px){main{padding:18px 12px}section,.hero,details{padding:16px}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:29px}h1{font-size:24px}.chart{gap:2px;height:125px}.col span{font-size:10px}.track{display:none}th,td{padding:9px}nav{gap:3px}button{font-size:13px;padding:7px 9px}}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.panel{min-width:0;background:#f6f9fc;border-radius:14px;padding:15px}.panel strong{display:block;font-size:18px;color:#00796d;margin:6px 0}#probval{color:#315ec4}.panel svg{width:100%;display:block;font-size:12px;fill:#51677b}.panel rect{cursor:pointer}.amber{color:#a25310}.panel p{margin:8px 0}.panel h3{margin:0;font-size:16px}@media(max-width:740px){.pair{grid-template-columns:1fr}.panel{padding:10px}.panel svg{font-size:14px}}
 .quick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.quick a{background:white;color:#145c64;border:1px solid #ccdfdf;border-radius:20px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14px}section,details{scroll-margin:14px}#guide li{margin:9px 0}#ref td,#ref th{padding:9px 7px}#ref .panel{min-width:0}#ref td:last-child{font-weight:600;color:#175e65}.tag{font-size:13px;color:#00695f;background:#e0f5ef;padding:5px 10px;border-radius:12px}
 </style>
-<main id="welcome"><section><small>정시 표본 분석기　/　V8.0</small><h1>전남대 수의예과</h1><p>첫 실행에만 개인 시작 파일을 선택하세요. 표본과 기록은 이 브라우저에서 처리합니다.</p><div class="panel" style="margin:18px 0"><h3>내 기록으로 시작</h3><p>파일 앱에 저장한 my-start.json을 선택하세요.</p><label style="display:inline-block;padding:12px 18px;background:#006b63;color:white;border-radius:10px;cursor:pointer">시작 파일 선택<input type=file hidden id=pickProfile></label><p role=alert id=problem></p></div><p>추가 앱이나 PC 연결이 필요 없습니다. 일반 Safari 탭으로 열고, 개인 정보 보호 브라우징에서는 저장 데이터가 사라질 수 있습니다.</p><button id=tryout>가상 표본으로 둘러보기</button></section></main><main id=analysis hidden><div class=line><span class=tag id=identity></span><details style="padding:6px;margin:0"><summary>기기 관리</summary><button id=forget>이 기기 기록 지우기</button></details></div><header><div><small>2027학년도 정시　·　나군　/　V8.0</small><h1>전남대 수의예과</h1><p>내 환산점수 <span class=myscore></span>점　·　모집 <span id=seats>16</span>명</p></div><div id=stamp class=pill></div></header>
+<main id="welcome"><section><small>정시 표본 분석기　/　V8.1</small><h1>전남대 수의예과</h1><p>첫 실행에만 개인 시작 파일을 선택하세요. 표본과 기록은 이 브라우저에서 처리합니다.</p><div class="panel" style="margin:18px 0"><h3>내 기록으로 시작</h3><p>파일 앱에 저장한 my-start.json을 선택하세요.</p><label style="display:inline-block;padding:12px 18px;background:#006b63;color:white;border-radius:10px;cursor:pointer">시작 파일 선택<input type=file hidden id=pickProfile></label><p role=alert id=problem></p></div><p>추가 앱이나 PC 연결이 필요 없습니다. 일반 Safari 탭으로 열고, 개인 정보 보호 브라우징에서는 저장 데이터가 사라질 수 있습니다.</p><button id=tryout>가상 표본으로 둘러보기</button></section></main><main id=analysis hidden><div class=line><span class=tag id=identity></span><details style="padding:6px;margin:0"><summary>기기 관리</summary><button id=forget>이 기기 기록 지우기</button></details></div><header><div><small>2027학년도 정시　·　나군　/　V8.1</small><h1>전남대 수의예과</h1><p>내 환산점수 <span class=myscore></span>점　·　모집 <span id=seats>16</span>명</p></div><div id=stamp class=pill></div></header>
 <style>
 html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;background:#fff0eb}#record{width:100%}#testFlag{color:#8a4904;font-weight:bold}#roundAdd button,#remove{margin-top:8px}#diff td:nth-child(3){min-width:240px;white-space:pre-line}#mix{display:flex;gap:3px;height:14px;border-radius:6px;overflow:hidden;margin:15px 0}.first{background:#006757}.wait{background:#37b5a3}.border{background:#b55d00}.missing{background:#aaa}.locked{background:#455a74}.possible{background:#90a7bd}.bucket{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-radius:0;border-bottom:1px solid #dfebef;background:none;text-align:right;font-size:14px}.bucket span:first-child{flex-shrink:0}.bucket i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.bucket b{color:#102e47}.bucket span+span{font-weight:400}.panel p{font-size:14px}#proof{font-weight:650;color:#00695f}.block{margin-top:18px}.stats{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:clamp(24px,4vw,36px)}.stat{min-width:0}.panel strong{font-size:18px}.hero .sub{color:#e6f6fa}.bucket:hover{background:#f2faf8}.scroll:empty{margin:0}#stats small{font-size:14px}#stamp{font-size:13px}#matrix td:not(:first-child){text-align:right}#analysis header{padding-top:16px}#testFlag:empty{margin:0}#samples td:last-child{white-space:normal;min-width:190px}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.stat strong{font-size:25px}.stat span{font-size:12px}.bucket{font-size:13px}#stats small{font-size:13px}}
 </style>
 <section class=hero><div class=stats id=stats></div><div id=delta class=sub></div></section>
-<div class=quick><a href="#roundAdd">회차 추가</a><a href="#watch">이동 근거</a><a href="#timeline">추이</a><a href="#history">기록</a><a href="#samples">표본</a><a href="#ref">성적</a><a href="#legacy">확률 모형</a></div>
+<div class=quick><a href="#roundAdd">회차 추가</a><a href="#watch">이동 근거</a><a href="#timeline">추이</a><a href="#track">자동 보정</a><a href="#guide">캡처 목록</a><a href="#history">기록</a><a href="#samples">표본</a><a href="#ref">성적</a><a href="#legacy">확률 모형</a></div>
 <section id=roundAdd><div class=line><h2>새 회차 JSON 추가</h2><span class=tag>기존 기록 유지</span></div><p>분석받은 날짜별 파일을 선택하고 날짜와 인원을 확인하세요. 이미 저장된 날짜는 덮어쓰지 않습니다.</p><label style="display:inline-block;background:#00695f;color:white;padding:10px 14px;border-radius:10px;cursor:pointer">회차 파일 선택<input type=file id=roundFile accept=".json,application/json" hidden></label><p role=status style="white-space:pre-line;font-weight:600" id=roundMessage></p><div id=roundButtons hidden><button id=roundApply style="background:#00695f;color:white">이 회차만 추가</button> <button id=roundCancel>취소</button></div><div id=roundPanel><p id=testFlag></p><button id=remove hidden></button></div><p id=storeInfo></p></section>
 <details><summary>기록 백업 및 복원</summary><p>복원하면 기존 추가 회차가 교체됩니다. 새 날짜는 위의 회차 파일 선택으로 추가하세요.</p><button id=backup>전체 기록 백업</button><button id=restore>전체 백업 복원 (기존 기록 교체)</button><input hidden id=importer type=file accept=".json,application/json"><p id=errors role=alert></p><details><summary>메모 앱으로 기록 백업·복원</summary><p>저장한 분석 기록만 복사합니다. 복원할 때는 아래 칸에 백업 전체를 붙여넣으세요. 복원 시 기존 추가 회차가 교체됩니다.</p><button id=copyRec>기록 복사</button> <button id=pasteRec>복원 준비</button><textarea id=record aria-label="기록 백업"></textarea><button hidden id=confirmRestore></button><p id=copyInfo></p></details></details><section id=watch><div class=line><h2>누가 다른 대학으로 이동할까?</h2><span class=tag>상위 표본 전원 지원 가정</span></div>
 <p id=proof></p><div id=mix></div>
 <div class=pair><div><div id=breakdown></div><small>각 행을 누르면 해당 표본의 지원 내역을 볼 수 있어요.</small></div>
 <div class=panel><h3>어떻게 계산했나요?</h3><p>내 앞에서 전남대보다 선호하는 대학에 합격할 것으로 예측된 사람만 뺍니다. 합격 예측이 맞고 실제로 그 대학에 등록해야 이 순위가 됩니다.</p><p id=fixedNote></p><p>이 순위는 현재 표본 안에서의 조건부 결과입니다. 표본 밖 경쟁자와 실제 원서 미접수는 포함하지 않았습니다.</p></div></div>
 <div class=pair><div class=panel><h3>진학사 최종합 예상선과 비교</h3><strong id=jin></strong><p id=jincut></p><p>진학사 예상 인원에는 충원이 포함됩니다. 원래 표본 등수와 비교하며, 이탈을 반영한 등수는 모집 정원과 비교합니다.</p></div>
-<div class=panel><h3>예상 이동과 과거 충원</h3><strong id=sampleRate></strong><p>내 앞의 표본 중 이동 예상 비율입니다.</p><p>과거 3개년 추가합격 인원 ÷ 최종 합격 인원의 연도별 평균은 <b id=pastRate></b>입니다. 집단이 달라 개인 확률로 환산하지 않습니다.</p></div></div>
+<div class=panel><h3>올해 상위 표본의 이동 예상 비율</h3><strong id=sampleRate></strong><p>현재 등록순위와 타 대학 합불 예측이 그대로 실현될 때의 비율입니다. 실제 등록 포기율은 확인되지 않았습니다.</p></div></div>
 </section>
 <section><h2>예상보다 더 남는 사람이 있다면</h2><p id=stress></p><div id=stressRows class=scroll></div></section>
-<section id=track><h2>실제 업데이트에서 관측한 변화</h2><p id=observed></p><div id=movements><p id=changesText></p><p id=switches></p><div id=matrix class=scroll></div><small>직전에 전남대보다 선호한 동일 군·모집단위의 예측 변화입니다. 칸은 비교 건수이고 같은 지원자가 여러 번 포함될 수 있습니다. 실제 합격률을 뜻하지 않습니다.</small></div>
-<div id=forecast class=panel><h3>같은 기간 뒤의 표본 순위 추정</h3><div class=scroll id=replay></div><p>관측된 순위 변화의 중앙값을 현재 순위에 더합니다. 재현 범위는 각 변화를 한 번씩 적용한 최솟값과 최댓값입니다. 간격이 같은 구간끼리만 묶고, 순위가 범위인 경우는 제외합니다. 구간이 하나면 그 변화 한 번을 재현한 예시입니다. 정원 안 사례는 최종 합격 확률이 아닙니다.</p><p>검증은 각 시점 이전의 같은 간격 자료만 사용합니다. 다음 회차 등록순위 반영 등수와의 평균 절대오차를 순위가 그대로라고 가정한 오차와 비교하세요. 오차가 작을수록 해당 기록에 더 잘 맞습니다. 최종 합격 여부는 검증 대상이 아닙니다.</p></div></section>
+<section id=track><h2>실제 업데이트에서 관측한 변화</h2><p id=observed></p><div id=movements><p id=changesText></p><p id=switches></p><div class=scroll id=flows></div><div id=matrix class=scroll></div><small>직전에 전남대보다 선호한 동일 군·모집단위의 예측 변화입니다. 칸은 비교 건수이고 같은 지원자가 여러 번 포함될 수 있습니다. 실제 합격률을 뜻하지 않습니다.</small></div>
+<div class=panel><h3>올해 실제 회차로 자동 보정</h3><p id=adjustNote></p><div id=forecast><div class=scroll id=replay></div><p>순위 차이는 양수일수록 예상선 밖이고, 점수 차이는 음수일수록 예상컷 아래입니다. 재현 범위는 이전 변화량을 한 번씩 적용한 예시입니다.</p><details><summary>시점별 검증 · 평균 절대오차</summary><div class=scroll id=audit></div><p>같은 간격의 두 번째 변화부터 각 시점 이전의 변화 중앙값을 더한 예측과 현재값 유지를 비교합니다. 누적 오차가 더 작은 방식을 쓰고 동률이면 현재값을 유지합니다. 당시 자동 선택의 오차도 해당 시점 이전 자료로만 계산합니다. 검증 횟수가 적으면 우연에 민감합니다.</p></details></div><p>올해 같은 간격의 실제 회차끼리만 비교합니다. 누락된 지표와 범위로만 알려진 등수는 해당 계산에서 뺍니다. 과거 학년도와 가상 회차는 사용하지 않습니다. 다음 회차 예측은 최종 합격 확률이 아닙니다.</p></div>
+<h3>올해 상위권 이동과 점수 격차</h3><div class=scroll id=yearRows></div><p>추가 후보 수는 전체 모의지원과 분석 표본의 집계 시점과 포함 관계가 일치할 때만 성립합니다. 실제 경쟁자로 더하지 않습니다.</p></section>
+<details id=guide><summary>업데이트 때 보낼 캡처 목록</summary><p>① 업데이트 날짜·모집 정원·지원 현황·본인 등수와 점수·칸수·분석 인원과 허수 제외 수</p><p>② 1등부터 본인까지 등수·총점 목록</p><p>③ 본인보다 앞선 전원의 상세정보 · 등수, 가·나·다군 대학과 모집단위, 합불 예측 및 등록순위</p><p>④ 최초·최종 합격 예상 인원, 평균, 컷</p><p>⑤ 보조 자료 · 전체 모의지원 인원과 내 순위, 점수 분포, 예상 최종 합격자 영역별 평균</p><p>정원 변경이나 최종 경쟁률이 발표되면 해당 화면도 보내세요. 이름·수험번호 등은 가려 주세요. 캡처는 채팅에 보내고 이곳에는 회차 JSON만 추가합니다.</p></details>
 <section id=history hidden><h2>회차별 변화 · 현재 표본 기준</h2><p>날짜를 선택하면 해당 회차의 결과를 볼 수 있어요. 진입과 이탈은 상위 목록에서 바뀐 점수의 수입니다.</p><div class=scroll id=dates></div></section>
 <section><div class=line><h2>합격선과 내 점수</h2><span class=pill id=cutmove></span></div><div class=panel><strong id=cutmain></strong><div id=cutplot style="max-width:510px;margin:auto"></div><small><span class=teal>● 최종합</span>　<span class=amber>● 최초합</span>　·　내 점수에서 예상컷을 뺀 값</small></div><div class=scroll id=cuttable></div></section><section id=timeline><h2>날짜별 변화 · 현재 표본 기준</h2><p id=trendnote></p>
 <div class=pair><div class=panel><h3>등록순위 반영 등수</h3><strong id=rankval></strong><div id=rankplot></div><small>위로 갈수록 좋은 순위　·　<span class=amber>점선은 모집 정원</span></small></div>
@@ -31,10 +33,10 @@ html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;b
 <div class=panel><h3>진학사 예상 합격 인원</h3><strong id=countval></strong><p id=parts></p><h3>내 표본 등수와 예상선의 차이</h3><strong id=gapval></strong><small id=gapchange></small><p>예상 합격 인원은 추가합격까지 포함합니다. 실질 등수에는 이미 이탈을 반영했으므로, 모집 정원과 직접 비교합니다.</p></div></div></section>
 <section id=compare><h2>지원 대학·합불·등록순위 변화</h2><p id=impact></p><p id=attribution class=teal></p><div class=scroll id=diff></div><small>등록순위와 합불 예측을 함께 비교합니다. 같은 환산점수만으로 동일인을 확정할 수 없어 동점은 개인별 비교에서 제외합니다.</small></section><section id=samples><div class=line><h2 id=heading></h2><nav id=filters></nav></div><p id=fresh></p><div class=scroll id=rows></div><p>상위 선호는 전남대보다 등록순위가 앞선 선택만 뜻합니다. 등록순 대학은 마지막으로 확인한 정보이며, 휴대폰에서는 표를 좌우로 밀어 볼 수 있어요.</p></section>
 <section id=ref><div class=line><h2>내 성적과 합격선 비교</h2><span class=tag>참고 지표 · 확률 계산과 분리</span></div><div class=pair><div class=panel><h3>2027학년도 수능</h3><strong>국수탐 단순 평균 백분위 <span id=pctshow></span></strong><div class=scroll id=marks></div><p>국어·수학·탐구 평균에 같은 비중을 줬습니다.</p></div>
-<div class=panel><h3>전남대 수의예과 · 과거 3개년</h3><strong>평균 최종컷 95.73</strong><div class=scroll id=years></div><p>차이는 내 단순 평균에서 최종컷을 뺀 값입니다. 진학사의 컷 환산법과 연도별 반영 방식이 같다고 확인되지 않아 참고용으로만 표시합니다.</p></div></div>
+<div class=panel><h3>올해 성적 기준</h3><p>영역별 차이는 아래 표에서 확인합니다. 백분위 자체를 합격 확률로 환산하지 않습니다.</p></div></div>
 <h2 style="margin-top:20px">올해 예상 최종 합격자와 비교</h2><p id=avgdate></p><div id=subject class=scroll></div><p>국어와 수학은 같은 선택과목의 표준점수, 과탐은 두 과목 평균 표준점수입니다. 영어는 등급이 낮을수록 유리합니다. 합격자 평균은 최종컷과 다릅니다.</p>
 <div class=panel style="margin-top:15px"><h3>최종합 예상 순위부터 내 등수까지 · 가장 큰 점수 간격</h3><strong id=space></strong><small>인접한 두 환산점수의 차이입니다. 이 간격이 크다는 이유로 추가합격 인원을 늘리지 않습니다.</small></div>
-<details><summary>과거 모집·충원 기록과 칸수별 참고 자료</summary><div id=years2 class=scroll></div><p>2024~2026학년도 정시 최종 분석에서 전체 대학 3칸의 최종 합격률은 23.6%였습니다. 전남대 수의예의 이번 회차나 타 대학의 합불 예측에 대입하지 않습니다. <a href="https://www.jinhak.com/jh/high3/regular/manual/safety-margin">진학사 칸수별 통계</a></p></details></section>
+<details><summary>과거 입시결과 · 참고 전용 (보정 제외)</summary><div class=panel><h3>전남대 수의예과 · 과거 3개년</h3><strong>평균 최종컷 95.73</strong><div class=scroll id=years></div><p>차이는 내 단순 평균에서 최종컷을 뺀 값입니다. 진학사의 컷 환산법과 연도별 반영 방식이 같다고 확인되지 않아 참고용으로만 표시합니다.</p></div><p>과거 3개년 추가합격 인원 ÷ 최종 합격 인원의 연도별 평균은 <b id=pastRate></b>입니다.</p><div id=years2 class=scroll></div><p>2024~2026학년도 정시 최종 분석에서 전체 대학 3칸의 최종 합격률은 23.6%였습니다. 전남대 수의예의 이번 회차나 타 대학의 합불 예측에 대입하지 않습니다. <a href="https://www.jinhak.com/jh/high3/regular/manual/safety-margin">진학사 칸수별 통계</a></p></details></section>
 <section><div class=line><h2>모의지원 점수 분포 · 최초 자료</h2><small>별도 캡처 · 집계 시각 미확인</small></div>
 <p>표시 구간 합계 <span class=mocksize></span>명 · 본인 <span class=myscore></span>점 · 전체 모의지원 등수는 본인 제공</p>
 <div class=pair><div class=panel id=bins></div><div class=panel><h3>내 앞에 몇 명이 더 있을까?</h3><strong>전체 모의지원 <span class=mocksize></span>명 중 <span id=mockpos></span>등</strong><p><span id=mockdesc></span> 동점자가 있으면 점수가 더 높은 인원과 다를 수 있습니다.</p><h3>12월 18일 상위 표본과 조건부 비교</h3><strong id=pool></strong><p id=overlap></p><p>두 자료가 같은 시점이고 기준 표본이 모두 포함됐을 때만 성립합니다. 단순 관심자도 포함되므로 이 수를 경쟁자 수에 더하지 않습니다.</p></div></div>
@@ -174,16 +176,12 @@ function measure(i){
  let matched=0,orderChanges=0,went=0,back=0,pairs=0,skip=0,shiftIn=0,shiftOut=0,initial=0,remaining=0
  const normalize=s=>s.replace(/[\s()\[\]]/g,'')
  const status=s=>s.startsWith('경')||(s.startsWith('추')&&s.includes('불'))?2:s.startsWith('최')?0:s.startsWith('추')?1:3
- const intervals=new Map()
+
  const median=a=>{const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);return (b[m]+b[b.length-1-m])/2}
  for(let j=1;j<history.length;j++){
   let prev=history[j-1],now=history[j],days=(Date.parse(now.date)-Date.parse(prev.date))/86400000
   shiftIn+=now.enter;shiftOut+=now.out
   initial+=prev.rows.length;remaining+=now.rows.length-now.enter
-  if(prev.point!==null&&now.point!==null){
-    if(!intervals.has(days))intervals.set(days,[])
-    intervals.get(days).push({start:prev.point,end:now.point,delta:now.point-prev.point})
-  }
   for(let t of now.rows){
    let a=prev.rows[t.old-1]
    if(!a?.details||!t.details){skip++;continue}
@@ -206,23 +204,58 @@ function measure(i){
  $('changesText').textContent='상위권 진입 '+shiftIn+'건 · 이탈 '+shiftOut+'건 · 동일 점수 유지 '+ratio(remaining,initial)+' · 전남대 등록순위 변경 '+ratio(orderChanges,matched)
  $('switches').textContent='판정 가능한 '+pairs+'건 중 잔류 → 이동 '+went+'건, 이동 → 잔류 '+back+'건입니다. 신규·동점·상세 누락 등으로 연결하지 못한 현재 행은 '+skip+'건입니다.'
  table('matrix',['직전 → 다음',...names,'같은 예측 유지'],matrix.map((a,j)=>[names[j],...a,ratio(a[j],a.reduce((x,y)=>x+y,0))]))
- $('forecast').hidden=r.simulation||!intervals.size||r.point===null
- if(!$('forecast').hidden){
-  table('replay',['간격','관측 수','중앙값 적용','재현 범위','정원 안 사례','검증 수','평균 오차','그대로 유지 시 오차'],[...intervals].sort((a,b)=>a[0]-b[0]).map(([days,values])=>{
-    const moves=values.map(v=>v.delta),ranks=moves.map(v=>Math.max(1,r.point+v))
-    const guess=Math.max(1,r.point+median(moves))
-    let err=0,stable=0
-    // At each historical step use only earlier changes of the same duration.
-    for(let k=1;k<values.length;k++){
-     let step=values[k],prediction=Math.max(1,step.start+median(moves.slice(0,k)))
-     err+=Math.abs(step.end-prediction);stable+=Math.abs(step.delta)
-    }
-    const tests=values.length-1,mae=sum=>tests?fmt(sum/tests)+'등':'자료 부족'
-    return [days+'일',values.length,guess+'등',span(Math.min(...ranks),Math.max(...ranks))+'등',ranks.filter(v=>v<=r.seats).length+' / '+values.length,tests,mae(err),mae(stable)]
-  }))
+ // Compare each model on exactly the same earlier windows, without future observations.
+ const metrics=[
+  ['등록순위 반영 등수','등',t=>t.point,1],
+  ['진학사 예상선까지 순위 차이','등',t=>t.gap,-Infinity],
+  ['내 점수 − 최종컷','점',t=>t.finalGap,-Infinity]
+ ]
+ const output=[],audit=[]
+ const prec=(n,u)=>u==='점'?n.toFixed(3):String(n)
+ for(const [name,unit,value,min] of metrics){
+  const batches=new Map()
+  for(let j=1;j<history.length;j++){
+   const a=history[j-1],b=history[j],start=value(a),end=value(b)
+   if(!Number.isFinite(start)||!Number.isFinite(end))continue
+   const days=(Date.parse(b.date)-Date.parse(a.date))/86400000
+   if(!batches.has(days))batches.set(days,[])
+   batches.get(days).push({start,end,delta:end-start})
+  }
+  for(const [days,seq] of [...batches].sort((a,b)=>a[0]-b[0])){
+   const moves=seq.map(t=>t.delta),tests=seq.length-1
+   let trend=0,hold=0,auto=0
+   const predict=(x,delta)=>Math.max(min,x+delta)
+   for(let k=1;k<seq.length;k++){
+    const v=seq[k],y=predict(v.start,median(moves.slice(0,k)))
+    const e1=Math.abs(v.end-y),e0=Math.abs(v.delta)
+    auto+=trend+1e-9<hold?e1:e0
+    trend+=e1;hold+=e0
+   }
+   const mae=s=>tests?(s/tests).toFixed(unit==='점'?3:2)+unit:'—'
+   const interval=days+'일'
+   audit.push([name,interval,tests,mae(hold),mae(trend),mae(auto)])
+   const current=value(r)
+   if(!Number.isFinite(current)||r.simulation)continue
+   const use=trend+1e-9<hold
+   const forecast=predict(current,use?median(moves):0)
+   const format=n=>prec(n,unit)+unit
+   const range=moves.map(d=>predict(current,d))
+   output.push([name,interval+' 뒤',tests?format(forecast):'검증 대기',!tests?'한 구간만 관측':use?'변화 중앙값':'현재값 유지',seq.length,format(Math.min(...range))+' ~ '+format(Math.max(...range))])
+  }
  }
+ $('forecast').hidden=r.simulation||!output.length
+ $('adjustNote').textContent=r.simulation?'가상 회차는 보정과 검증에서 제외합니다.':!output.length?'비교 가능한 실제 구간이 아직 없습니다.':output.some(x=>x[2]!=='검증 대기')?'같은 간격에서 확인된 오차를 기준으로 지표별 계산 방식을 다시 선택했습니다.':'같은 간격의 변화를 한 번 더 관측하면 예측 오차를 비교할 수 있습니다.'
+ table('replay',['지표','예측 시점','추정값','적용 방식','관측 구간','과거 변화 재현 범위'],output)
+ table('audit',['지표','간격','검증 횟수','현재값 유지','변화 중앙값','당시 자동 선택'],audit)
+ const transitions=[['최초합 유지',0,0],['추가합 → 최초합',1,0],['추가합 → 불합',1,3],['불합 → 최초합 또는 추가합',3,0]]
+ table('flows',['상위 선호 대학 예측 변화','관측 비율'],transitions.map(([label,a,b])=>[label,ratio(matrix[a][b]+(a===3?matrix[3][1]:0),matrix[a].reduce((x,y)=>x+y,0))]))
+ const ratioText=t=>t.rows.length?span(t.exits,t.exits+t.unresolved)+'명 / '+t.rows.length+'명 ('+span((100*t.exits/t.rows.length).toFixed(1),(100*(t.exits+t.unresolved)/t.rows.length).toFixed(1))+'%)':'앞선 표본 없음'
+ table('yearRows',['실제 기준일','이동 예상 / 상위 표본','상위 순유입','모의지원 등수 / 인원','모의지원 중 추가 후보','최종컷과 차이'],history.map((t,j)=>{
+   const v=db.find(u=>u.date===t.date)
+   const m=j?v?.mockRank:profile.mockRank,total=j?v?.mock:profile.mock
+   return [t.date,ratioText(t),j?signedN(t.enter-t.out)+'명':'—',Number.isInteger(m)&&Number.isInteger(total)?m+' / '+total:'—',Number.isInteger(m)&&m>=t.rank?m-t.rank+'명':'—',signed(t.finalGap)]
+ }).reverse())
 }
-
 const updates=[]
 let db=updates.slice(),local=false
 try{let t=JSON.parse(localStorage.getItem(key));if(t?.version===1&&Array.isArray(t.db)){let merged=new Map;for(let v of [...t.db,...updates]){check(/^\d{4}-\d\d-\d\d$/.test(v.date)&&v.date>base,'date');merged.set(v.date,v)}let tmp=[...merged.values()].sort((a,b)=>a.date.localeCompare(b.date));calculate(tmp,defaults);db=tmp;local=db.length>updates.length}}catch{}
@@ -259,7 +292,7 @@ function plot(id,i,kind){
  if(path)svg+='<path fill="none" stroke="'+color+'" stroke-width="2.6" '+(dash?'stroke-dasharray="6 4"':'')+' d="'+path+'"/>'
  arr.forEach((v,j)=>{if(v===null)return;svg+='<circle cx="'+X(j)+'" cy="'+Y(v)+'" r="'+(j===i?5:3)+'" fill="'+color+'" stroke="white"/>'})
  }
- list.forEach((t,j)=>{let left=j?(X(j-1)+X(j))/2:38,right=j<n-1?(X(j)+X(j+1))/2:430;svg+='<rect data-j="'+j+'" x="'+left+'" width="'+(right-left)+'" height="184" fill="transparent"><title>V8.0 · '+t.date+' · '+(values[j]===null?'보류':fmt(values[j])+unit)+(prob?'':rawRank?' · 예상 합격 '+(ref[j]===null?'미확인':ref[j]+'명'):' · 모집 '+ref[j]+'명')+'</title></rect>'})
+ list.forEach((t,j)=>{let left=j?(X(j-1)+X(j))/2:38,right=j<n-1?(X(j)+X(j+1))/2:430;svg+='<rect data-j="'+j+'" x="'+left+'" width="'+(right-left)+'" height="184" fill="transparent"><title>V8.1 · '+t.date+' · '+(values[j]===null?'보류':fmt(values[j])+unit)+(prob?'':rawRank?' · 예상 합격 '+(ref[j]===null?'미확인':ref[j]+'명'):' · 모집 '+ref[j]+'명')+'</title></rect>'})
  $(id).innerHTML=svg+'</svg>';$(id).onclick=e=>{if(e.target.dataset.j!==undefined)show(graph.global(+e.target.dataset.j))}
 }
 function trends(i){
@@ -334,7 +367,7 @@ function cuts(i){
  let last=-100
  list.forEach((t,j)=>{if(j===i||(Math.abs(x(j)-x(i))>55&&x(j)-last>55)){s+='<text x="'+x(j)+'" y="181" text-anchor="middle">'+t.date.slice(5).replace('-','/')+'</text>';last=x(j)}
  let left=j?(x(j-1)+x(j))/2:42,right=j===list.length-1?445:(x(j)+x(j+1))/2
- s+='<rect x="'+left+'" width="'+(right-left)+'" height="190" fill="transparent" data-j="'+j+'"><title>V8.0 · '+t.date+' 최초 '+signed(t.firstGap)+' / 최종 '+signed(t.finalGap)+'</title></rect>'})
+ s+='<rect x="'+left+'" width="'+(right-left)+'" height="190" fill="transparent" data-j="'+j+'"><title>V8.1 · '+t.date+' 최초 '+signed(t.firstGap)+' / 최종 '+signed(t.finalGap)+'</title></rect>'})
  $('cutplot').innerHTML=s+'</svg>'; $('cutplot').onclick=e=>{if(e.target.dataset.j!==undefined)show(graph.global(+e.target.dataset.j))}
 }
 
