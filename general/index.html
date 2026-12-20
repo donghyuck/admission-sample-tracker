@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=referrer content=no-referrer><meta name=robots content=noindex><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'none'; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width, initial-scale=1">학과별 정시 분석기 · V8.2</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=referrer content=no-referrer><meta name=robots content=noindex><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'none'; style-src 'unsafe-inline'; img-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'"><meta name=viewport content="width=device-width, initial-scale=1"><title>학과별 정시 분석기 · V8.3</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#192f46;font:15px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}main{max-width:1080px;margin:auto;padding:32px 24px 70px}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.5px}small,p{color:#52677c;font-size:14px}header small{color:#00786f;font-weight:700}section,details{margin-top:18px;background:white;border-radius:19px;padding:24px;border:1px solid #dee6ee}.hero{background:#102e47;color:white;border:none;padding:28px}.hero small{color:#c8dbea}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat strong{display:block;font-size:36px;letter-spacing:-1px}.stat:nth-child(-n+2) strong{color:#7be6d0}.stat span{font-size:13px;color:#d3e2f0}.sub{border-top:1px solid #365168;margin-top:22px;padding-top:16px}.hero p{color:#e2eef7}.pill,button{border:0;border-radius:9px;font:inherit;font-weight:600;background:#ebf1f7;color:#37536d;padding:7px 13px;font-size:14px}button{cursor:pointer}button[aria-pressed=true]{background:#086f68;color:white}button:hover{box-shadow:0 0 0 2px #71bcb1}nav{justify-content:flex-start;gap:5px}.chart{display:flex;height:160px;align-items:end;gap:4px;margin:26px 0 32px;border-bottom:1px solid #ccd9e6}.col{flex:1;position:relative;background:#a9bdd3;border-radius:5px 5px 0 0}.in{background:#0a9585}.peak{background:#375d8c}.col span,.col b{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}.col span{top:100%;padding-top:5px;color:#486277}.col b{bottom:100%;padding-bottom:3px}.teal{color:#00796d;font-weight:700}.legend{font-size:13px;color:#4f6880}.scroll{overflow:auto;max-height:540px;margin-top:14px}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:left}th,td{padding:12px;border-bottom:1px solid #e7edf3}th{position:sticky;top:0;background:#edf3f8;color:#415972;z-index:1}tr:hover{background:#f3faf9}.track{display:inline-block;width:85px;height:7px;background:#e5edf3;margin-right:10px;border-radius:6px}.track i{display:block;height:100%;background:#14988a;border-radius:6px}summary{cursor:pointer;font-weight:650}details p,section>p{margin-top:10px}.muted{color:#61758a}#fresh{color:#995114}footer{margin-top:18px;text-align:center;font-size:13px;color:#50647a}
 @media(max-width:700px){main{padding:18px 12px}section,.hero,details{padding:16px}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:29px}h1{font-size:24px}.chart{gap:2px;height:125px}.col span{font-size:10px}.track{display:none}th,td{padding:9px}nav{gap:3px}button{font-size:13px;padding:7px 9px}}
@@ -7,6 +7,16 @@
 </style>
 <style>
 #home,#analysis{max-width:1080px;margin:auto}#home{max-width:720px}#home h1{font-size:29px;margin:8px 0}#home p{line-height:1.7}#home button,#newPick,#morePick{padding:12px 16px}#newPick,#morePick{display:inline-block;border-radius:10px;background:#00695f;color:white;cursor:pointer;font-weight:650;margin:14px 0}#choose{display:flex;flex-direction:column;gap:8px}#choose button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;text-align:left;background:#eef6f6}#choose span{color:#44616d;font-weight:400}#home small{letter-spacing:.03em}#home #notice,#errors{color:#9c361a;white-space:pre-line}#home pre{overflow:auto;font-size:12px;background:#edf3f6;padding:12px;border-radius:12px}#okNew{background:#00695f;color:white}#preview{white-space:pre-line}#uploadFirst{margin-top:20px}.btn{cursor:pointer}#analysis h1{overflow-wrap:anywhere}#analysis button{margin:3px}#analysis #switcher{margin:0}#schoolbar{margin:12px 0 0}#home header{display:block}#home header p{color:#cce2e7}#home header small{color:#86e7d7}#analysis #protected{background:#d9f0e6}.weight{font-weight:700}
+#stats{display:block}.rankLine,.minorLine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center}
+.rankLine>div{border-radius:12px;padding:12px 2px;background:#203f58;display:flex;flex-direction:column;justify-content:center}
+.rankLine>div:last-child{background:#c9f8e9;color:#074b42}
+.rankLine>div:last-child small{color:#086454}
+.rankLine small{font-size:13px;font-weight:700}.rankLine span{font-size:14px}
+.rankLine strong{font-size:clamp(18px,4.7vw,30px);letter-spacing:-.6px;white-space:nowrap}
+.minorLine{grid-template-columns:1fr 1fr;margin-top:14px;font-size:14px;color:#d6e5ef}.minorLine b{display:block;font-size:21px;color:white}
+.majorRow{display:grid;width:100%;align-items:center;grid-template-columns:32px 1fr auto;gap:10px;text-align:left;margin:8px 0!important;padding:14px 10px;background:#f3f7f9;border:1px solid transparent}
+.majorRow small{display:block;font-weight:400;font-size:13px}.place{background:#dfe9f1;display:grid;place-items:center;border-radius:50%;height:32px}.majorRow:first-of-type .place{background:#00695f;color:white}.leadRank{text-align:right;color:#00695f}.leadRank b{font-size:18px}.activeMajor{border-color:#168974;background:#eafaf5}
+@media(max-width:650px){.rankLine strong.tight{font-size:clamp(11px,3.65vw,20px);letter-spacing:-.6px}.rankLine span,.minorLine{font-size:12px}.hero{padding:12px 8px}.majorRow{grid-template-columns:24px 1fr auto;padding:11px 5px;gap:6px;font-size:13px}.majorRow small{font-size:11px}.place{height:24px}.leadRank b{font-size:15px}.leadRank small{max-width:115px}#ranking{padding:14px 10px}}
 </style>
 <main id=home>
 <header><small>정시 · 표본 분석기　/　V8.3</small><h1>학과별 정시 분석</h1><p>학과를 선택하거나 첫 회차 파일로 시작하세요.</p></header>
@@ -31,8 +41,8 @@ html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;b
 #variants82 strong{font-size:clamp(20px,2.2vw,26px)}
 #outside82 details{padding:12px;margin:10px 0 0}
 @media(max-width:720px){#variants82{grid-template-columns:1fr}#variants82 div{grid-template-columns:1fr auto;align-items:center;padding:10px 12px}#variants82 strong{grid-column:2;grid-row:1/3}#variants82 small{font-size:13px}}
-</style><section class=hero><div class=stats id=stats></div><div id=top83><div><small>V8.3 소표본 보정 등수</small><br><span id=hint83></span></div><strong id=primary83></strong></div><div id=delta class=sub></div></section>
-<div class=quick><a href="#roundAdd">회차 추가</a><a href="#outside82">미관측 보정</a><a href="#watch">이동 근거</a><a href="#timeline">추이</a><a href="#track">자동 보정</a><a href="#guide">캡처 목록</a><a href="#history">기록</a><a href="#samples">표본</a><a href="#ref">성적</a><a href="#legacy">확률 모형</a></div>
+</style><section class=hero><div class=stats id=stats></div><div id=delta class=sub></div></section>
+<div class=quick><a href="#ranking">학과 순위</a><a href="#roundAdd">회차 추가</a><a href="#outside82">잔류 분포</a><a href="#watch">이동 근거</a><a href="#timeline">추이</a><a href="#track">자동 보정</a><a href="#guide">캡처 목록</a><a href="#history">기록</a><a href="#samples">표본</a><a href="#ref">성적</a><a href="#legacy">확률 모형</a></div>
 <style>
 #top83{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:12px;padding:12px 14px;margin-top:16px;background:#cefaee;color:#0d4843}
 #top83 small{color:#0d4843;font-weight:700}#hint83{font-size:13px}#primary83{font-size:clamp(18px,4vw,26px);text-align:right}
@@ -40,22 +50,15 @@ html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;b
 #outside82 #variants82{grid-template-columns:repeat(4,minmax(0,1fr))}#variants82 div:nth-child(3){background:#dff6ef;color:#006457}
 @media(max-width:800px){#outside82 #variants82{grid-template-columns:1fr}#mass83 td,#mass83 th{font-size:13px;padding:6px}#primary83{max-width:50%}}
 </style><section id=outside82>
-<div class=line><h2>미관측 최초합격자 보정</h2><span class=tag>V8.2 · V8.3 비교</span></div>
-<p id=origin82></p>
-<div id=variants82></div>
-<p id=explain83 class=teal></p><div id=dist83><h3>V8.3 · 미관측 잔류 인원별 분포</h3><div id=mass83 class=scroll></div><small id=note83></small></div><p id=reason82></p><small>소수 등수는 평균 잔류 인원을 더한 계산값입니다. 실제 합격 순번이나 합격 확률을 뜻하지 않습니다.</small>
-<details><summary>산식과 해석</summary><p>V8.3은 V8.1 등수에 표본 밖 최초합 추정 인원 × (잔류 예상 수 + 1) ÷ (최초합 예상 수 + 2)를 더합니다. V8.2와 중복 가산하지 않습니다. 등수와 인원은 계산 후 소수 둘째 자리까지 표시합니다.</p><p>잔류율에 균등 사전분포 Beta(1,1)를 두고 표본의 예상 잔류를 관측값처럼 취급해 베타-이항분포를 구합니다. 표본이 작을 때 0%와 100%로 단정하지 않기 위한 가정입니다. 표본 밖 집단의 성향과 실제 등록 결과는 확인되지 않았습니다. 경계·미확인이 최초합 구간 전부이면 계산을 보류합니다.</p>
-<p>모집 정원에서 진학사 표본 내 최초합 예상 인원을 뺀 차이를 표본 밖 최초합 인원으로 가정합니다. 최종합 예상 인원은 충원을 포함해 이 계산에 쓰지 않습니다.</p>
-<p>상위 최초합 예상자 중 더 선호하는 대학에 최초합·추합할 것으로 예측된 사람을 뺀 비율을 사용합니다. 경계와 상세 미확인은 전원 이동한 경우와 전원 잔류한 경우를 따로 계산합니다. 표본 밖 최초합 추정 인원이 모두 남는 경우도 별도로 표시합니다.</p>
-<p>정원과 예상 인원의 차이에는 진학사의 보수적 판단도 포함될 수 있습니다. 표본 밖 지원자의 선호가 같다는 보장은 없으며, 최초합권 밖의 추가 경쟁자는 포함하지 않습니다. V8.1의 계산·자동 보정에는 이 값을 더하지 않습니다.</p></details>
+<div class=line><h2>미관측 최초합격자</h2><span class=tag>V8.3</span></div>
+<p id=explain83 class=teal></p><div id=dist83><h3>잔류 인원별 분포</h3><div id=mass83 class=scroll></div><small id=note83></small></div><small>소수 등수는 평균 잔류 인원을 더한 계산값입니다. 실제 합격 순번이나 합격 확률을 뜻하지 않습니다.</small>
 <details><summary>날짜별 보정값 비교</summary><div id=log82 class=scroll></div><small>선택한 날짜까지의 실제 회차만 표시합니다. 가상 회차는 제외합니다.</small></details>
 </section>
 <section id=roundAdd><div class=line><h2>이 학과의 새 회차 JSON 추가</h2><span class=tag>기존 기록 유지</span></div><p>분석받은 날짜별 파일을 선택하고 날짜와 인원을 확인하세요. 이미 저장된 날짜는 덮어쓰지 않습니다.</p><label style="display:inline-block;background:#00695f;color:white;padding:10px 14px;border-radius:10px;cursor:pointer">회차 파일 선택<input type=file id=roundFile accept=".json,application/json" hidden></label><p role=status style="white-space:pre-line;font-weight:600" id=roundMessage></p><div id=roundButtons hidden><button id=roundApply style="background:#00695f;color:white">이 회차만 추가</button> <button id=roundCancel>취소</button></div><div id=roundPanel><p id=testFlag></p><button id=remove hidden></button></div><p id=storeInfo></p></section>
 <details><summary>이 학과 기록 백업</summary><p>기준일과 추가 회차를 한 파일에 저장합니다. 브라우저 데이터가 삭제되면 보호된 기록도 사라질 수 있으니 백업 파일을 보관하세요. 학과 전환 화면에서 백업 파일을 선택하면 같은 학과의 빠진 회차만 복원합니다.</p><button id=backup>학과 전체 백업</button></details><section id=watch><div class=line><h2>누가 다른 대학으로 이동할까?</h2><span class=tag>상위 표본 전원 지원 가정</span></div>
-<p id=proof></p><div id=mix></div>
-<div class=pair><div><div id=breakdown></div><small>각 행을 누르면 해당 표본의 지원 내역을 볼 수 있어요.</small></div>
-<div class=panel><h3>어떻게 계산했나요?</h3><p>내 앞에서 이 학과보다 선호하는 대학에 합격할 것으로 예측된 사람만 뺍니다. 합격 예측이 맞고 실제로 그 대학에 등록해야 이 순위가 됩니다.</p><p id=fixedNote></p><p>이 순위는 현재 표본 안에서의 조건부 결과입니다. 표본 밖 경쟁자와 실제 원서 미접수는 포함하지 않았습니다.</p></div></div>
-<div class=pair><div class=panel><h3>진학사 최종합 예상선과 비교</h3><strong id=jin></strong><p id=jincut></p><p>진학사 예상 인원에는 충원이 포함됩니다. 원래 표본 등수와 비교하며, 이탈을 반영한 등수는 모집 정원과 비교합니다.</p></div>
+<div id=mix></div>
+<div><div><div id=breakdown></div><small>각 행을 누르면 해당 표본의 지원 내역을 볼 수 있어요.</small></div>
+</div><div class=pair><div class=panel><h3>진학사 최종합 예상선과 비교</h3><strong id=jin></strong><p id=jincut></p><p>진학사 예상 인원에는 충원이 포함됩니다. 원래 표본 등수와 비교하며, 이탈을 반영한 등수는 모집 정원과 비교합니다.</p></div>
 <div class=panel><h3>올해 상위 표본의 이동 예상 비율</h3><strong id=sampleRate></strong><p>현재 등록순위와 타 대학 합불 예측이 그대로 실현될 때의 비율입니다. 실제 등록 포기율은 확인되지 않았습니다.</p></div></div>
 </section>
 <section><h2>예상보다 더 남는 사람이 있다면</h2><p id=stress></p><div id=stressRows class=scroll></div></section>
@@ -73,10 +76,7 @@ html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;b
 <section id=ref><h2>환산점수 간격</h2><div class=panel style="margin-top:15px"><h3>최종합 예상 순위부터 내 등수까지 · 가장 큰 점수 간격</h3><strong id=space></strong><small>인접한 두 환산점수의 차이입니다. 이 간격이 크다는 이유로 추가합격 인원을 늘리지 않습니다.</small></div>
 </section><details id=legacy><summary>참고용 V7 확률 모형 · 가정별 결과</summary><p>상단의 등록순위 계산에 아래 확률을 사용하지 않습니다. 실제 결과와 연결된 표본이 없어 개인 합격률은 산출할 수 없습니다.</p><div class=panel><h3>조건부 합격 가능성</h3><strong id=probval></strong><div id=probplot></div><small>V7 가정을 적용한 표본 내 정원 진입 확률</small></div><section><h2>현재 상위 표본만 반영</h2><p id=summary class=teal></p><p>현재 표본 전원이 이 학과에 지원한다고 놓고 상위 선호 대학으로의 이동만 계산합니다. 표본 밖 후보는 제외했습니다. 실제 합격률로 검증된 예측은 아닙니다.</p>
 <div class=pair><div class=panel><h3>표본 밖 경쟁자가 추가로 남는다면</h3><div class=scroll id=grid61></div><p>이미 최종 잔류하는 인원으로 가정합니다. 단순 모의지원자를 일괄 가산하지 않습니다.</p></div><div class=panel><h3>가정에 따라 얼마나 달라질까?</h3><div class=scroll id=weights></div><p id=simple></p></div></div></section><section><div class=line><h2>실질 등수 분포 · 현재 표본 기준</h2><div class=legend><span class=teal>■ 정원 이내</span>　■ 정원 밖　·　가로축은 등수</div></div><div class=chart id=chart></div><p id=why></p><p>표본 전원 접수와 표본 밖 최종 잔류 0명을 가정합니다. 실제 합격률로 검증된 수치는 아닙니다.</p></section>
-<details><summary>V7 표본별 가정값</summary><div class=scroll id=legacyRows></div></details><details><summary>남아 있는 가정과 계산식</summary>
-<p>이 학과 1순위 또는 전 군 불합 예상은 잔류로 고정합니다. 그 외에는 이 학과보다 선호하는 대학의 불합격 확률을 곱합니다. 지원자 간 및 타 대학 합격 사건 간 독립을 가정합니다. 예상 등수는 1 + 각 잔류 확률의 합입니다. 포아송 이항분포로 앞선 잔류자가 정원 미만일 확률을 계산합니다.</p>
-<p>최초·추가·경계·불합의 기존 가정은 85·55·25·8%입니다. 점수 구간 가정은 순서대로 [1,2], [0,1], [−0.25,0.25], [−2,0]에서 1/(1+exp(−1.735z))를 균등 평균합니다. 최종컷이 0, 최초컷이 1입니다. 두 방식을 절반씩 섞은 V2 값은 88.70·62.21·37.50·13.55%입니다. 두 방식은 같은 예측에서 나온 가정이며 실측 성과가 아닙니다.</p>
-<p>소수점 여섯 자리까지 직전 표본과 대조합니다. 양쪽에서 유일한 동일 점수는 같은 표본으로 추정하되 매번 새 상세정보를 사용합니다. 동점, 재진입, 신규 표본은 정보가 없으면 보류합니다. 미확인 회차는 확률과 실질 등수 추이의 점을 생략합니다. 예상 충원 인원은 별도로 더하지 않습니다.</p></details></details><footer>JSON 회차 분석 · 결과는 현재 브라우저에 저장됩니다.</footer></main>
+<details><summary>V7 표본별 가정값</summary><div class=scroll id=legacyRows></div></details></details><footer>JSON 회차 분석 · 결과는 현재 브라우저에 저장됩니다.</footer></main>
 <script>
 const groups=['가','나','다'],labels={'최':'최초합격','추':'추가합격','경':'추합 또는 불합','불':'불합격'},options={first:'최초 인원',accepted:'최종 인원',firstCut:'최초컷',finalCut:'최종컷',firstAvg:'최초 평균',finalAvg:'최종 평균',total:'분석 인원',mock:'전체 모의',mockRank:'모의 등수',lang:'국어 평균',math:'수학 평균',sci:'과탐 평균',eng:'영어 평균'}
 function convert(x,first,isFirst){
@@ -192,8 +192,147 @@ $('okNew').onclick=async()=>{
   openMajor(id)
  }catch(e){$('notice').textContent=e.message}
 }
+function csv(s){let a='',q=false,row=[];for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){a+=c;i++}else q=!q}else if(!q&&c===','){row.push(a.trim());a=''}else a+=c}check(!q,'CSV 따옴표 오류');return [...row,a.trim()]}
+const bucketNames={first:'최초합 예상',wait:'추가합 예상',border:'경계',possible:'상위 선호 불합',locked:'잔류 고정',missing:'상세 미확인'}
+function classify(t){
+ if(t.code==='미상')return 'missing'
+ if(t.code==='고정')return 'locked'
+ if(t.code.includes('최'))return 'first'
+ if(t.code.includes('추'))return 'wait'
+ return t.code.includes('경')?'border':'possible'
+}
+function objective(r){
+ const bins=Object.fromEntries(Object.keys(bucketNames).map(k=>[k,[]]))
+ for(const t of r.rows){
+  t.bucket=classify(t)
+  bins[t.bucket].push(t.n)
+ }
+ const exits=bins.first.length+bins.wait.length
+ const unresolved=bins.border.length+bins.missing.length
+ const worst=r.rank-exits,best=worst-unresolved
+ check(best>=1&&worst<=r.rank,'표본 수 오류')
+ return {bins,exits,unresolved,worst,best,point:unresolved?null:worst}
+}
+function span(a,b){return a===b?String(a):a+'~'+b}
+const eligible=code=>code==='first'||code==='wait'
+function outside82(r){
+ const f=r.first,s=r.seats
+ if(!Number.isInteger(f)||f<0||f>s||(r.accepted!=null&&f>r.accepted))
+  return {note:'최초합 예상 인원이 없거나 정원·최종합 인원과 맞지 않아 보정을 보류합니다.'}
+ const gap=s-f
+ if(!gap)return {gap,lo:0,hi:0,note:'정원과 최초합 예상 인원이 같아 이 방식의 가산값은 0명입니다.'}
+ if(!f||f>=r.rank)return {gap,note:!f?'최초합 예상자가 없어 잔류율 계산을 보류합니다.':'최초합 구간에 본인이 포함되어 외부 최초합 예상자가 모두 내 앞이라고 볼 수 없습니다. 등수 보정을 보류합니다.'}
+ let sure=0,maybe=0
+ for(const t of r.rows.slice(0,f)){
+  if(['missing','border'].includes(t.bucket))maybe++
+  else if(!eligible(t.bucket))sure++
+ }
+ return {gap,lo:gap*sure/f,hi:gap*(sure+maybe)/f,sure,maybe}
+}
+const num82=n=>String(Math.round((n+1e-9)*100)/100)
+const range82=(a,b,unit)=>span(num82(a),num82(b))+unit
+const extra82=m=>m.lo==null?'보류':range82(m.lo,m.hi,'명')
+const rank82=(r,m)=>m.lo==null?'보류':range82(r.best+m.lo,r.worst+m.hi,'등')
+// Beta(1,1) prior, posterior predictive distribution of the extra retained count.
+// Start at a relative weight of 1 and normalize in log space.
+function distribution83(n,f,k){
+ const a=k+1,b=f-k+1,logs=[0]
+ for(let x=0;x<n;x++)logs.push(logs[x]+Math.log((n-x)*(a+x)/((x+1)*(b+n-x-1))))
+ const top=Math.max(...logs),w=logs.map(t=>Math.exp(t-top)),sum=w.reduce((z,t)=>z+t,0)
+ return w.map(t=>t/sum)
+}
+function outside83(r){
+ const m=r.outside
+ if(m.lo==null)return {note:m.note}
+ if(!m.gap)return {lo:0,hi:0}
+ if(m.maybe===r.first)return {note:'최초합 구간의 잔류 판정이 모두 미확정이라 보류합니다.'}
+ const low=(m.sure+1)/(r.first+2),high=(m.sure+m.maybe+1)/(r.first+2)
+ return {lo:m.gap*low,hi:m.gap*high,low,high}
+}
+function standings(){
+ const entries=[],errors=[]
+ function add(id,x,latest,rows,vet=false){
+  const r={...latest,rows}
+  check(rows.length===r.rank-1&&r.seats>0,'표본 확인')
+  Object.assign(r,objective(r))
+  r.outside=outside82(r);r.smooth=outside83(r)
+  const z=r.smooth
+  const v={id,x,r,vet,title:titleOf(x),index:Infinity}
+  if(z.lo!=null){
+   v.lo=(r.best+z.lo)/r.seats
+   v.hi=(r.worst+z.hi)/r.seats
+   v.index=Number(((v.lo+v.hi)/2).toFixed(10))
+  }
+  entries.push(v)
+ }
+ for(const key of Object.keys(localStorage).filter(s=>s.startsWith(recordKey('')))){
+  try{
+   const x=JSON.parse(localStorage.getItem(key)),id=idOf(x)
+   const latest=[x,...readExtra(id)].filter(t=>!t.simulation).sort((a,b)=>b.date.localeCompare(a.date))[0]
+   const entry=convert(latest,x,true)
+   const rows=latest.rows.map(({units})=>{
+    if(!units)return {code:'미상'}
+    const order=units[x.group][2],choices=Object.values(units).filter(Boolean)
+    return {code:order===1||choices.every(a=>a[1]==='불')?'고정':choices.filter(a=>a[2]<order).map(a=>a[1]).join('')}
+   })
+   add(id,x,entry,rows)
+  }catch{errors.push('학과 자료')}
+ }
+ // A separately stored JNU dashboard can contribute a read-only comparison row.
+ try{
+  const v=JSON.parse(localStorage.getItem('vet-local-private-72'))
+  if(v?.kind==='sample-vet-1'&&!entries.some(t=>t.x.year===2027&&t.x.group==='나'&&/^전남대/.test(t.x.university)&&/수의예/.test(t.x.department)&&(!t.x.track||t.x.track==='일반'))){
+   const history=JSON.parse(localStorage.getItem('jnu-vet-2027-tracker-1'))?.db||[]
+   const latest=history.filter(t=>!t.simulation).sort((a,b)=>b.date.localeCompare(a.date))[0]||{...v,date:'2026-12-18',text:v.raw,rank:v.raw.trim().split('\n').length,seats:16}
+   const lines=latest.text.trim().split(/\r?\n/),full=lines[0].startsWith('기준일,')
+   const rows=lines.slice(full?1:0).map(l=>{
+    if(!full)return {code:l.trim().split(/[\s,]+/).filter(k=>/^(고정|미상|[최추불경]{1,2})$/.test(k)).pop()||'미상'}
+    const a=csv(l)
+    if(!a[6])return {code:'미상'}
+    const u=[3,6,9].filter(j=>a[j])
+    return {code:+a[8]===1||u.every(j=>a[j+1].startsWith('불'))?'고정':u.filter(j=>+a[j+2]<+a[8]).map(j=>a[j+1].includes('추')&&a[j+1].includes('불')?'경':a[j+1][0]).join('')}
+   })
+   add('vet',{university:'전남대',department:'수의예과',group:'나',year:2027,track:'전용'},latest,rows,true)
+  }
+ }catch{errors.push('전용 자료')}
+ const host=$('ranking')
+ host.replaceChildren()
+ host.hidden=!entries.length&&!errors.length
+ const elem=(parent,type,txt,cls='')=>{const e=document.createElement(type);e.textContent=txt;e.className=cls;parent.append(e);return e}
+ elem(host,'h2','등록 학과 순위 · V8.3')
+ elem(host,'p','학과별 최신 실제 회차 기준입니다. 모집 정원 대비 보정 등수가 낮을수록 앞에 표시합니다. 범위는 중간값으로 정렬하며, 실제 합격 확률은 알 수 없습니다.')
+ for(const year of [...new Set(entries.map(t=>t.x.year))].sort((a,b)=>b-a)){
+  const data=entries.filter(t=>t.x.year===year).sort((a,b)=>a.index-b.index||a.title.localeCompare(b.title,'ko'))
+  const dates=data.map(t=>t.r.date).sort(),date=dates.at(-1)
+  elem(host,'h3',year+'학년도 · '+data.length+'개 학과')
+  if(dates[0]!==date)elem(host,'p','학과별 업데이트 날짜가 달라요. 이전 자료는 날짜를 주황색으로 표시합니다.','amber')
+  let place=0
+  data.forEach(({x,r,title,id,index,lo,hi,vet},j)=>{
+   if(!j||index!==data[j-1].index)place=j+1
+   const item=elem(host,'button','','majorRow'+(id===selected?' activeMajor':''))
+   elem(item,'b',Number.isFinite(index)?place:'—','place')
+   let col=elem(item,'span','')
+   elem(col,'b',title+' · '+r.seats+'명')
+   elem(col,'small',x.group+'군 · '+(x.track||'일반')+' · '+r.date.slice(5).replace('-','/'),r.date===date?'':'amber')
+   let score=elem(item,'span','','leadRank')
+   elem(score,'b',rank82(r,r.smooth))
+   elem(score,'small',!Number.isFinite(index)?'순위 보류':lo===1&&hi===1?'정원 경계':lo>1?'초과 '+range82((lo-1)*100,(hi-1)*100,'%'):hi<1?'여유 '+range82((1-hi)*100,(1-lo)*100,'%'):'정원 경계')
+   item.onclick=()=>{if(vet)location.href='../?v=8.2.1';else openMajor(id)}
+  })
+  if(data.some((v,j)=>data.slice(j+1).some(w=>v.hi>=w.lo)))elem(host,'p','범위가 겹치는 학과는 순서가 달라질 수 있습니다.','amber')
+ }
+ if(entries.some(t=>t.vet))elem(host,'small','전용 표시는 같은 브라우저에 저장된 전남대 수의예과 기록입니다.')
+ if(errors.length)elem(host,'p','비교에서 제외된 자료 '+errors.length+'건 · 저장된 학과를 확인하세요.','amber')
+}
+
 let selected,firstFile
 try{readList();selected=sessionStorage.getItem(prefix+'selected');firstFile=selected&&JSON.parse(localStorage.getItem(recordKey(selected)))}catch(e){$('notice').textContent='저장 공간을 확인하세요. '+e.message}
+const board=document.createElement('section')
+board.id='ranking'
+$(firstFile?'analysis':'home').querySelector('footer').before(board)
+window.addEventListener('storage',standings)
+window.addEventListener('pageshow',standings)
+standings()
 if(firstFile){
  const profile=makeProfile(firstFile),base=profile.date,raw=profile.raw,key=laterKey(selected),target=groups.indexOf(firstFile.group),targetCol=3+target*3,defaults={rate:100,weight:50,extra:0,seats:profile.seats}
  $('schoolName').textContent=titleOf(firstFile);document.title=titleOf(firstFile)+' · 정시 분석기'
@@ -201,7 +340,6 @@ if(firstFile){
  $('protected').textContent='🔒 '+base+' 기준일 보호'
  $('switcher').onclick=()=>{sessionStorage.removeItem(prefix+'selected');location.reload()}
  const toEntry=x=>convert(x,firstFile,false)
-function csv(s){let a='',q=false,row=[];for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){a+=c;i++}else q=!q}else if(!q&&c===','){row.push(a.trim());a=''}else a+=c}check(!q,'CSV 따옴표 오류');return [...row,a.trim()]}
 function parse(text,date,rank){
 check(/^\d{4}-\d\d-\d\d$/.test(date)&&date>=base&&new Date(date).toISOString().startsWith(date),'날짜를 확인하세요.')
 let lines=text.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean),full=lines[0]?.startsWith('기준일,')
@@ -245,33 +383,12 @@ if(simulation!==true)prev=rows;return {date,rank,rows,gone,out,enter,delta,unkno
 })}
 
 // V8. All rank bounds are conditional on this observed cohort, including the user's fixed cases.
-const bucketNames={first:'최초합 예상',wait:'추가합 예상',border:'경계',possible:'상위 선호 불합',locked:'잔류 고정',missing:'상세 미확인'}
-function classify(t){
- if(t.code==='미상')return 'missing'
- if(t.code==='고정')return 'locked'
- if(t.code.includes('최'))return 'first'
- if(t.code.includes('추'))return 'wait'
- return t.code.includes('경')?'border':'possible'
-}
-function objective(r){
- const bins=Object.fromEntries(Object.keys(bucketNames).map(k=>[k,[]]))
- for(const t of r.rows){
-  t.bucket=classify(t)
-  bins[t.bucket].push(t.n)
- }
- const exits=bins.first.length+bins.wait.length
- const unresolved=bins.border.length+bins.missing.length
- const worst=r.rank-exits,best=worst-unresolved
- check(best>=1&&worst<=r.rank,'표본 수 오류')
- return {bins,exits,unresolved,worst,best,point:unresolved?null:worst}
-}
 function earlier(i){while(--i>=0)if(!list[i].simulation)return list[i]}
 function series(i){return list.slice(0,i+1).filter(v=>!v.simulation)}
 function graphSeries(i){
  const shown=list.filter((t,j)=>!t.simulation||j===i)
  return {shown,index:shown.indexOf(list[i]),global:j=>list.indexOf(shown[j])}
 }
-function span(a,b){return a===b?String(a):a+'~'+b}
 function ranks(r){return span(r.best,r.worst)+'등'}
 function required(r){return span(Math.max(0,r.best-r.seats),Math.max(0,r.worst-r.seats))+'명'}
 function conclusion(r){
@@ -279,7 +396,6 @@ function conclusion(r){
  if(r.worst<=r.seats)return '표본 내 정원 진입 · 여유 '+span(r.seats-r.worst,r.seats-r.best)+'명'
  return '미확정 결과에 따라 정원 진입 여부가 달라집니다.'
 }
-const eligible=code=>code==='first'||code==='wait'
 function signedN(d){return (d>0?'+':'')+d}
 function preferred(t){
  if(!t.details)return '—'
@@ -290,15 +406,13 @@ function preferred(t){
 function renderMain(r,p){
  const n=r.rows.length,b=r.bins
  const volume=r.exits+'명'+(r.unresolved?' + 최대 '+r.unresolved+'명':'')
- $('stats').innerHTML=[['V8.1 실질 등수',ranks(r),'관측 표본 기준'],['V8.2 보정 등수',rank82(r,r.outside),r.outside.lo==null?'보정 자료 확인 필요':'미관측 가산 '+extra82(r.outside)],['현재 표본 등수',r.rank+'등','내 앞 '+n+'명'],['타 대학 이동 예상',volume,'최초합 '+b.first.length+' · 추합 '+b.wait.length]].map(([s,v,n])=>'<div class=stat><small>'+s+'</small><strong>'+v+'</strong><span>'+n+'</span></div>').join('')
- $('stats').querySelectorAll('strong').forEach(el=>el.classList.toggle('longRank',el.textContent.length>7))
+ const head=[['V8.1','실질 등수',ranks(r)],['V8.2','보정 등수',rank82(r,r.outside)],['V8.3','소표본 보정',rank82(r,r.smooth)]]
+ $('stats').innerHTML='<div class="rankLine">'+head.map(([v,label,value])=>'<div><small>'+v+'</small><span>'+label+'</span><strong class="'+(value.length>8?'tight':'')+'">'+value+'</strong></div>').join('')+'</div><div class="minorLine"><div>현재 표본 등수 <b>'+r.rank+'등</b></div><div>타 대학 이동 예상 <b>'+volume+'</b></div></div>'
  $('delta').textContent=(r.simulation?'가상 회차 · ':'')+'V8.1 기준 · '+conclusion(r)+(p?'　|　'+p.date+' 대비 진입 '+r.enter+'명 · 이탈 '+r.out+'명'+(p.point!==null&&r.point!==null?' · '+(p.point===r.point?'순위 유지':Math.abs(p.point-r.point)+'계단 '+(p.point>r.point?'상승':'하락')):''):'　|　첫 🔒 기준 기록')
- $('proof').textContent=r.rank+'등 − '+b.first.length+'명(최초합) − '+b.wait.length+'명(추합)'+(r.unresolved?' − 0~'+r.unresolved+'명(미정)':'')+' = '+ranks(r)
  $('mix').innerHTML=Object.entries(b).filter(([,v])=>v.length).map(([k,v])=>'<span class="'+k+'" style="flex:'+v.length+'" title="'+bucketNames[k]+' '+v.length+'명"></span>').join('')
  $('breakdown').innerHTML=Object.entries(b).filter(([k,v])=>v.length).map(([k,v])=>'<button class="bucket" data-b="'+k+'"><span><i class="'+k+'"></i>'+bucketNames[k]+' <b>'+v.length+'명</b></span><span>'+v.join(', ')+'등</span></button>').join('')
  $('breakdown').onclick=e=>{let btn=e.target.closest('[data-b]');if(btn){filter=3+Object.keys(bucketNames).indexOf(btn.dataset.b);showRows();$('samples').scrollIntoView()}}
- $('fixedNote').textContent='이 학과 1순위와 전 군 불합 예상은 잔류로 고정합니다. 상위 선호 대학에서 최초합과 추합이 겹치면 최초합으로 한 번만 셉니다. 경계만 있거나 상세가 없는 경우 양쪽 결과를 표시합니다.'
- $('jin').textContent=r.accepted==null?'예상 인원 미확인':r.rank+'등 − 예상 '+r.accepted+'명 · '+distance(r.gap)
+ $('jin').textContent=r.accepted==null?'예상 인원 미확인':'최종합 예상 '+r.accepted+'명 · '+distance(r.gap)
  $('jincut').textContent='최종 예상컷 '+score(r.finalCut)+' · 내 점수 차이 '+signed(r.finalGap)
  $('stress').textContent='이동 예상 '+r.exits+'명 중 일부가 이 학과에 남거나, 표본 밖에서 최종 잔류자가 들어오면 그 인원만큼 내 순위가 밀립니다.'
  table('stressRows',['추가 잔류','변경 후 등수','필요한 추가 이탈'],Array.from({length:Math.min(4,r.exits)+1},(_,j)=>[j+'명',span(r.best+j,r.worst+j)+'등',required({...r,best:r.best+j,worst:r.worst+j})]))
@@ -503,44 +617,8 @@ function compare63(i){
  $('space').textContent=n?n+'등 '+score(scores[n-1]/scale)+'점 → '+(n+1)+'등 '+score(scores[n]/scale)+'점 · '+score(best/scale)+'점 차이':'비교할 구간 없음'
 }
 // Derived exclusively from this snapshot. No writes to saved source data.
-function outside82(r){
- const f=r.first,s=r.seats
- if(!Number.isInteger(f)||f<0||f>s||(r.accepted!=null&&f>r.accepted))
-  return {note:'최초합 예상 인원이 없거나 정원·최종합 인원과 맞지 않아 보정을 보류합니다.'}
- const gap=s-f
- if(!gap)return {gap,lo:0,hi:0,note:'정원과 최초합 예상 인원이 같아 이 방식의 가산값은 0명입니다.'}
- if(!f||f>=r.rank)return {gap,note:!f?'최초합 예상자가 없어 잔류율 계산을 보류합니다.':'최초합 구간에 본인이 포함되어 외부 최초합 예상자가 모두 내 앞이라고 볼 수 없습니다. 등수 보정을 보류합니다.'}
- let sure=0,maybe=0
- for(const t of r.rows.slice(0,f)){
-  if(['missing','border'].includes(t.bucket))maybe++
-  else if(!eligible(t.bucket))sure++
- }
- return {gap,lo:gap*sure/f,hi:gap*(sure+maybe)/f,sure,maybe}
-}
-const num82=n=>String(Math.round((n+1e-9)*100)/100)
-const range82=(a,b,unit)=>span(num82(a),num82(b))+unit
-const extra82=m=>m.lo==null?'보류':range82(m.lo,m.hi,'명')
-const rank82=(r,m)=>m.lo==null?'보류':range82(r.best+m.lo,r.worst+m.hi,'등')
-// Beta(1,1) prior, posterior predictive distribution of the extra retained count.
-// Start at a relative weight of 1 and normalize in log space.
-function distribution83(n,f,k){
- const a=k+1,b=f-k+1,logs=[0]
- for(let x=0;x<n;x++)logs.push(logs[x]+Math.log((n-x)*(a+x)/((x+1)*(b+n-x-1))))
- const top=Math.max(...logs),w=logs.map(t=>Math.exp(t-top)),sum=w.reduce((z,t)=>z+t,0)
- return w.map(t=>t/sum)
-}
-function outside83(r){
- const m=r.outside
- if(m.lo==null)return {note:m.note}
- if(!m.gap)return {lo:0,hi:0}
- if(m.maybe===r.first)return {note:'최초합 구간의 잔류 판정이 모두 미확정이라 보류합니다.'}
- const low=(m.sure+1)/(r.first+2),high=(m.sure+m.maybe+1)/(r.first+2)
- return {lo:m.gap*low,hi:m.gap*high,low,high}
-}
 function show83(i){
  const r=list[i],m=r.outside,z=r.smooth,valid=z.lo!=null
- $('primary83').textContent=rank82(r,z)
- $('hint83').textContent=valid?'미관측 가산 '+extra82(z):'자료 확인 필요'
  $('explain83').textContent=!valid?z.note:!m.gap?'정원과 최초합 예상 인원이 같아 가산값은 0명입니다.':'최초합 예상 '+r.first+'명 중 잔류 예상 '+range82(m.sure,m.sure+m.maybe,'명')+' · 보정 잔류율 '+range82(100*z.low,100*z.high,'%')+' · 표본 밖 '+m.gap+'명 중 평균 '+extra82(z)+' 잔류'
  $('dist83').hidden=!valid
  $('mass83').innerHTML=''
@@ -556,18 +634,6 @@ function show83(i){
 function show82(i){
  const r=list[i],m=r.outside,p=earlier(i)?.outside
  const available=m.lo!=null
- const full=available?range82(r.best+m.gap,r.worst+m.gap,'등'):'보류'
- const delta=available&&p?.lo!=null?' · 직전 실제 회차 가산 '+extra82(p):''
- $('origin82').textContent=r.date+(r.simulation?' 가상':'')+' · '+(m.gap==null?'산정 보류':'정원 '+r.seats+'명 − 최초합 예상 '+r.first+'명 = '+m.gap+'명 차이')+delta
- const rate=m.sure==null?'':range82(100*m.sure/r.first,100*(m.sure+m.maybe)/r.first,'%')
- $('reason82').textContent='V8.2 · '+(m.note||('1~'+r.first+'등 중 잔류 예상 '+range82(m.sure,m.sure+m.maybe,'명')+' · 잔류율 '+rate+' · 가산 '+extra82(m)))
- const gapText=(a,b)=>a>r.seats?'정원 밖 '+range82(a-r.seats,b-r.seats,'명'):b<=r.seats?'정원 내 · 여유 '+range82(r.seats-b,r.seats-a,'명'):'정원 경계'
- const cards=[
- ['V8.1 관측 표본',ranks(r),gapText(r.best,r.worst)],
- ['V8.2 보정 등수',rank82(r,m),available?gapText(r.best+m.lo,r.worst+m.hi):'자료 확인 필요'],
- ['V8.3 소표본 보정',rank82(r,r.smooth),r.smooth.lo==null?'보류':gapText(r.best+r.smooth.lo,r.worst+r.smooth.hi)],
- ['외부 전원 잔류',full,available?gapText(r.best+m.gap,r.worst+m.gap):'계산 제외']]
- $('variants82').innerHTML=cards.map(([label,value,desc])=>'<div><small>'+label+'</small><strong>'+value+'</strong><small>'+desc+'</small></div>').join('')
  table('log82',['날짜','정원','최초합','차이','V8.1','V8.2 가산','V8.2 등수','V8.3 가산','V8.3 등수','외부 전원 잔류'],series(i).reverse().map(t=>{
  const q=t.outside
  return [t.date,t.seats,t.first??'—',q.gap??'—',ranks(t),extra82(q),rank82(t,q),extra82(t.smooth),rank82(t,t.smooth),q.lo==null?'보류':range82(t.best+q.gap,t.worst+q.gap,'등')]
@@ -584,7 +650,7 @@ $('remove').hidden=i===0
 $('remove').textContent=r.date+(r.simulation?' 가상 회차만 삭제':' 회차만 삭제')
 
 $('stamp').textContent=r.date.replaceAll('-','. ')+'　'+(r.simulation?'가상 테스트':i===0?'🔒 기준 기록':i===latest()?'최신 기록':'이전 기록')
-renderMain(r,p);measure(i)
+renderMain(r,p);measure(i);standings()
 $('chart').closest('section').hidden=!!r.unknown
 let max=Math.max(...r.d),peak=r.d.indexOf(max),step=Math.max(1,Math.ceil(r.d.length/16))
 $('chart').innerHTML=r.d.map((v,j)=>'<div class="col '+(j<r.seats?'in':j===peak?'peak':'')+'" style="height:'+100*v/max+'%" title="'+(j+1)+'등 · '+pct(v)+'">'+(j===peak?'<b>'+pct(v)+'</b>':'')+'<span>'+((j+1)%step===0?j+1:'')+'</span></div>').join('')
@@ -622,7 +688,7 @@ function compareNew(i){
    const joins=r.rows.filter(t=>t.status==='진입'&&!eligible(t.bucket)).length
    const left=r.gone.filter(t=>!t.tie&&!eligible(t.bucket)).length
    const total=r.point-prev.point,other=total-switchDelta-joins+left
-   parts.textContent='내 앞 잔류 인원 변화 '+signedN(total)+'명 ＝ 진입 중 잔류 +'+joins+'명 · 이탈 중 기존 잔류 −'+left+'명 · 동일 점수 판정 변화 '+signedN(switchDelta)+'명'+(other?' · 동점 등 미연결 '+signedN(other)+'명':'')
+   parts.textContent='내 앞 잔류 인원 변화 '+signedN(total)+'명 · 동일 점수 표본의 판정 변화 '+signedN(switchDelta)+'명'
  }
  table('diff',['현재','점수','군별 상세 또는 변경 전 → 후','판정 변화'],out)
  let u=db.find(x=>x.date===r.date)
