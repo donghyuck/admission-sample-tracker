@@ -69,7 +69,7 @@ html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;b
 <section id=history hidden><h2>회차별 변화 · 현재 표본 기준</h2><p>날짜를 선택하면 해당 회차의 결과를 볼 수 있어요. 진입과 이탈은 상위 목록에서 바뀐 점수의 수입니다.</p><div class=scroll id=dates></div></section>
 <section><div class=line><h2>합격선과 내 점수</h2><span class=pill id=cutmove></span></div><div class=panel><strong id=cutmain></strong><div id=cutplot style="max-width:510px;margin:auto"></div><small><span class=teal>● 최종합</span>　<span class=amber>● 최초합</span>　·　내 점수에서 예상컷을 뺀 값</small></div><div class=scroll id=cuttable></div></section><section id=timeline><h2>날짜별 변화 · 현재 표본 기준</h2><p id=trendnote></p>
 <div class=pair><div class=panel><h3>등록순위 반영 등수</h3><strong id=rankval></strong><div id=rankplot></div><small>위로 갈수록 좋은 순위　·　<span class=amber>점선은 모집 정원</span></small></div>
-<div class=panel><h3>추가 이탈 필요 인원</h3><strong id=needval></strong><div id=needplot></div><small>0명이면 표본 내 정원 진입 · 위로 갈수록 필요 인원 감소</small></div></div>
+<div class=panel><h3>추가 이탈 필요 인원</h3><strong id=needval></strong><div id=needplot></div><small>위로 갈수록 필요 인원 감소</small></div></div>
 <div class=pair><div class=panel><h3>진학사 예상 합격선과 내 위치</h3><div id=rawplot></div><small><span class=teal>실선은 내 표본 등수</span>　·　<span class=amber>점선은 예상 합격 인원 기준 순위</span></small></div>
 <div class=panel><h3>진학사 예상 합격 인원</h3><strong id=countval></strong><p id=parts></p><h3>내 표본 등수와 예상선의 차이</h3><strong id=gapval></strong><small id=gapchange></small><p>예상 합격 인원은 추가합격까지 포함합니다. 실질 등수에는 이미 이탈을 반영했으므로, 모집 정원과 직접 비교합니다.</p></div></div></section>
 <section id=compare><h2>지원 대학·합불·등록순위 변화</h2><p id=impact></p><p id=attribution class=teal></p><div class=scroll id=diff></div><small>등록순위와 합불 예측을 함께 비교합니다. 같은 환산점수만으로 동일인을 확정할 수 없어 동점은 개인별 비교에서 제외합니다.</small></section><section id=samples><div class=line><h2 id=heading></h2><nav id=filters></nav></div><p id=fresh></p><div class=scroll id=rows></div><p>상위 선호는 이 학과보다 등록순위가 앞선 선택만 뜻합니다. 등록순 대학은 마지막으로 확인한 정보이며, 휴대폰에서는 표를 좌우로 밀어 볼 수 있어요.</p></section>
@@ -391,11 +391,6 @@ function graphSeries(i){
 }
 function ranks(r){return span(r.best,r.worst)+'등'}
 function required(r){return span(Math.max(0,r.best-r.seats),Math.max(0,r.worst-r.seats))+'명'}
-function conclusion(r){
- if(r.best>r.seats)return '정원까지 추가 이탈 '+required(r)+' 필요'
- if(r.worst<=r.seats)return '표본 내 정원 진입 · 여유 '+span(r.seats-r.worst,r.seats-r.best)+'명'
- return '미확정 결과에 따라 정원 진입 여부가 달라집니다.'
-}
 function signedN(d){return (d>0?'+':'')+d}
 function preferred(t){
  if(!t.details)return '—'
@@ -408,7 +403,8 @@ function renderMain(r,p){
  const volume=r.exits+'명'+(r.unresolved?' + 최대 '+r.unresolved+'명':'')
  const head=[['V8.1','실질 등수',ranks(r)],['V8.2','보정 등수',rank82(r,r.outside)],['V8.3','소표본 보정',rank82(r,r.smooth)]]
  $('stats').innerHTML='<div class="rankLine">'+head.map(([v,label,value])=>'<div><small>'+v+'</small><span>'+label+'</span><strong class="'+(value.length>8?'tight':'')+'">'+value+'</strong></div>').join('')+'</div><div class="minorLine"><div>현재 표본 등수 <b>'+r.rank+'등</b></div><div>타 대학 이동 예상 <b>'+volume+'</b></div></div>'
- $('delta').textContent=(r.simulation?'가상 회차 · ':'')+'V8.1 기준 · '+conclusion(r)+(p?'　|　'+p.date+' 대비 진입 '+r.enter+'명 · 이탈 '+r.out+'명'+(p.point!==null&&r.point!==null?' · '+(p.point===r.point?'순위 유지':Math.abs(p.point-r.point)+'계단 '+(p.point>r.point?'상승':'하락')):''):'　|　첫 🔒 기준 기록')
+ $('delta').textContent=(r.simulation?'가상 회차 · ':'')+(p?p.date+' 대비 진입 '+r.enter+'명 · 이탈 '+r.out+'명'+(p.point!==null&&r.point!==null?' · '+(p.point===r.point?'순위 유지':Math.abs(p.point-r.point)+'계단 '+(p.point>r.point?'상승':'하락')):''):'')
+ $('delta').hidden=!p
  $('mix').innerHTML=Object.entries(b).filter(([,v])=>v.length).map(([k,v])=>'<span class="'+k+'" style="flex:'+v.length+'" title="'+bucketNames[k]+' '+v.length+'명"></span>').join('')
  $('breakdown').innerHTML=Object.entries(b).filter(([k,v])=>v.length).map(([k,v])=>'<button class="bucket" data-b="'+k+'"><span><i class="'+k+'"></i>'+bucketNames[k]+' <b>'+v.length+'명</b></span><span>'+v.join(', ')+'등</span></button>').join('')
  $('breakdown').onclick=e=>{let btn=e.target.closest('[data-b]');if(btn){filter=3+Object.keys(bucketNames).indexOf(btn.dataset.b);showRows();$('samples').scrollIntoView()}}
