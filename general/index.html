@@ -677,7 +677,7 @@ $('remove').textContent=r.date+(r.simulation?' 가상 회차만 삭제':' 회차
 $('stamp').textContent=r.date.replaceAll('-','. ')+'　'+(r.simulation?'가상 테스트':i===0?'🔒 기준 기록':i===latest()?'최신 기록':'이전 기록')
 renderMain(r,p);measure(i);standings()
 $('history').hidden=false
-table('dates',['기준일','V8.1 실질 등수','V8.3 보정 등수','V9 예상 범위','모집인원','표본 등수','진학사 최종합 예상 인원','진입','이탈','정보 미상'],list.map((t,j)=>['<button aria-pressed="'+(i===j)+'" data-i="'+j+'">'+(j===0?"🔒 ":"")+esc(t.date)+(t.simulation?' (가상)':'')+'</button>',ranks(t),rank82(t,t.smooth),fineRank(t),t.seats,t.rank,t.accepted??'미확인',j?t.enter:'—',j?t.out:'—',t.unknown]).reverse())
+table('dates',['기준일','V8.1 실질 등수','V8.3 보정 등수','V9 예상 범위','모집인원','표본 등수','진학사 최종합 등수','진입','이탈','정보 미상'],list.map((t,j)=>['<button aria-pressed="'+(i===j)+'" data-i="'+j+'">'+(j===0?"🔒 ":"")+esc(t.date)+(t.simulation?' (가상)':'')+'</button>',ranks(t),rank82(t,t.smooth),fineRank(t),t.seats,t.rank,t.accepted??'미확인',j?t.enter:'—',j?t.out:'—',t.unknown]).reverse())
 showRows()}
 $('filters').onclick=e=>{if(e.target.dataset.i){filter=+e.target.dataset.i;showRows()}}
 $('dates').onclick=e=>{if(e.target.dataset.i){show(+e.target.dataset.i);window.scrollTo(0,0)}}
