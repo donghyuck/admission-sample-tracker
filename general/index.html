@@ -65,8 +65,7 @@ html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;b
 <h3>올해 상위권 이동과 점수 격차</h3><div class=scroll id=yearRows></div><p>추가 후보 수는 전체 모의지원과 분석 표본의 집계 시점과 포함 관계가 일치할 때만 성립합니다. 실제 경쟁자로 더하지 않습니다.</p></details><details id=guide><summary>업데이트 때 보낼 캡처 목록</summary><p>① 업데이트 날짜·모집 정원·지원 현황·본인 등수와 점수·칸수·분석 인원과 허수 제외 수</p><p>② 1등부터 본인까지 등수·총점 목록</p><p>③ 본인보다 앞선 전원의 상세정보 · 등수, 가·나·다군 대학과 모집단위, 합불 예측 및 등록순위</p><p>④ 최초·최종 합격 예상 인원, 평균, 컷</p><p>⑤ 보조 자료 · 전체 모의지원 인원과 내 순위, 점수 분포, 예상 최종 합격자 영역별 평균</p><p>정원 변경이나 최종 경쟁률이 발표되면 해당 화면도 보내세요. 이름·수험번호 등은 가려 주세요. 캡처는 채팅에 보내고 이곳에는 회차 JSON만 추가합니다.</p></details>
 <section id=history hidden><h2>회차별 변화 · 현재 표본 기준</h2><p>날짜를 선택하면 해당 회차의 결과를 볼 수 있어요. 진입과 이탈은 상위 목록에서 바뀐 점수의 수입니다.</p><div class=scroll id=dates></div></section>
 <section><div class=line><h2>합격선과 내 점수</h2><span class=pill id=cutmove></span></div><div class=panel><strong id=cutmain></strong><div id=cutplot style="max-width:510px;margin:auto"></div><small><span class=teal>● 최종합</span>　<span class=amber>● 최초합</span>　·　내 점수에서 예상컷을 뺀 값</small></div><div class=scroll id=cuttable></div></section><section id=timeline><h2>날짜별 변화 · 현재 표본 기준</h2><p id=trendnote></p>
-<div class=pair><div class=panel><h3>등록순위 반영 등수</h3><strong id=rankval></strong><div id=rankplot></div><small>위로 갈수록 좋은 순위　·　<span class=amber>점선은 모집 정원</span></small></div>
-<div class=panel><h3>추가 이탈 필요 인원</h3><strong id=needval></strong><div id=needplot></div><small>위로 갈수록 필요 인원 감소</small></div></div>
+<div class=panel><h3>등록순위 반영 등수</h3><strong id=rankval></strong><div id=rankplot style="max-width:510px;margin:auto"></div><small>위로 갈수록 좋은 순위　·　<span class=amber>점선은 모집 정원</span></small></div>
 <div class=pair><div class=panel><h3>진학사 예상 합격선과 내 위치</h3><div id=rawplot></div><small><span class=teal>실선은 내 표본 등수</span>　·　<span class=amber>점선은 예상 합격 인원 기준 순위</span></small></div>
 <div class=panel><h3>진학사 예상 합격 인원</h3><strong id=countval></strong><p id=parts></p><h3>내 표본 등수와 예상선의 차이</h3><strong id=gapval></strong><small id=gapchange></small><p>예상 합격 인원은 추가합격까지 포함합니다. 실질 등수에는 이미 이탈을 반영했으므로, 모집 정원과 직접 비교합니다.</p></div></div></section>
 <section id=compare><h2>지원 대학·합불·등록순위 변화</h2><p id=impact></p><p id=attribution class=teal></p><div class=scroll id=diff></div><small>등록순위와 합불 예측을 함께 비교합니다. 같은 환산점수만으로 동일인을 확정할 수 없어 동점은 개인별 비교에서 제외합니다.</small></section><section id=samples><div class=line><h2 id=heading></h2><nav id=filters></nav></div><p id=fresh></p><div class=scroll id=rows></div><p>상위 선호는 이 학과보다 등록순위가 앞선 선택만 뜻합니다. 등록순 대학은 마지막으로 확인한 정보이며, 휴대폰에서는 표를 좌우로 밀어 볼 수 있어요.</p></section>
@@ -554,13 +553,12 @@ function plot(id,i,kind){
 function trends(i){
  const r=list[i],p=earlier(i),change=(d,u)=>d===0?'변동 없음':(d>0?'+':'')+fmt(d)+u
  $('rankval').textContent=ranks(r)
- $('needval').textContent=required(r)
 
  $('trendnote').textContent=(r.simulation?'가상 회차 미리보기 · ':'')+'그래프에서 날짜를 선택하세요. 가상 회차는 선택했을 때만 함께 표시합니다. 경계·미확인으로 순위가 불확실한 회차는 순위 추이에서 비워 둡니다.'
  $('countval').textContent=r.accepted===null?'미확인':r.accepted+'명'+(p&&p.accepted!==null?' ('+(r.accepted>p.accepted?'+':'')+(r.accepted-p.accepted)+'명)':'')
  $('gapval').textContent=distance(r.gap)
  $('gapchange').textContent=p&&p.gap!==null&&r.gap!==null?(p.gap===r.gap?'직전과 동일':'직전보다 '+Math.abs(p.gap-r.gap)+'계단 '+(r.gap<p.gap?'개선':'악화')):''
- plot('rankplot',i,'point');plot('needplot',i,'need');plot('rawplot',i,'rank')
+ plot('rankplot',i,'point');plot('rawplot',i,'rank')
 }
 
 const latest=()=>list.reduce((last,t,j)=>t.simulation?last:j,0)
