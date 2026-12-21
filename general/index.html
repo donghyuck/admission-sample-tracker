@@ -4,6 +4,15 @@
 @media(max-width:700px){main{padding:18px 12px}section,.hero,details{padding:16px}.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:29px}h1{font-size:24px}.chart{gap:2px;height:125px}.col span{font-size:10px}.track{display:none}th,td{padding:9px}nav{gap:3px}button{font-size:13px;padding:7px 9px}}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.panel{min-width:0;background:#f6f9fc;border-radius:14px;padding:15px}.panel strong{display:block;font-size:18px;color:#00796d;margin:6px 0}#probval{color:#315ec4}.panel svg{width:100%;display:block;font-size:12px;fill:#51677b}.panel rect{cursor:pointer}.amber{color:#a25310}.panel p{margin:8px 0}.panel h3{margin:0;font-size:16px}@media(max-width:740px){.pair{grid-template-columns:1fr}.panel{padding:10px}.panel svg{font-size:14px}}
 .quick{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.quick a{background:white;color:#145c64;border:1px solid #ccdfdf;border-radius:20px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14px}section,details{scroll-margin:14px}#guide li{margin:9px 0}#ref td,#ref th{padding:9px 7px}#ref .panel{min-width:0}#ref td:last-child{font-weight:600;color:#175e65}.tag{font-size:13px;color:#00695f;background:#e0f5ef;padding:5px 10px;border-radius:12px}
+#history .within{color:#125ac7;font-weight:750}
+#history .over{color:#c32832;font-weight:750}
+/* paired history */
+#dates td:nth-child(n+4):nth-child(-n+7){position:relative}
+#dates tr>:nth-child(n+4):nth-child(-n+7)::after{content:"";position:absolute;inset:0;pointer-events:none;border:0 solid #829bb2}
+#dates table tr>:nth-child(n):is(:nth-child(4),:nth-child(6))::after{left:3px;border-left-width:2px}
+#dates table tr>:nth-child(n):is(:nth-child(5),:nth-child(7))::after{right:3px;border-right-width:2px}
+#dates th:nth-child(n+4):nth-child(-n+7)::after{border-top-width:2px}
+#dates tbody tr:last-child td:nth-child(n+4):nth-child(-n+7)::after{border-bottom-width:2px}
 </style>
 <style>
 #home,#analysis{max-width:1080px;margin:auto}#home{max-width:720px}#home h1{font-size:29px;margin:8px 0}#home p{line-height:1.7}#home button,#newPick,#morePick{padding:12px 16px}#newPick,#morePick{display:inline-block;border-radius:10px;background:#00695f;color:white;cursor:pointer;font-weight:650;margin:14px 0}#choose{display:flex;flex-direction:column;gap:8px}#choose button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;text-align:left;background:#eef6f6}#choose span{color:#44616d;font-weight:400}#home small{letter-spacing:.03em}#home #notice,#errors{color:#9c361a;white-space:pre-line}#home pre{overflow:auto;font-size:12px;background:#edf3f6;padding:12px;border-radius:12px}#okNew{background:#00695f;color:white}#preview{white-space:pre-line}#uploadFirst{margin-top:20px}.btn{cursor:pointer}#analysis h1{overflow-wrap:anywhere}#analysis button{margin:3px}#analysis #switcher{margin:0}#schoolbar{margin:12px 0 0}#home header{display:block}#home header p{color:#cce2e7}#home header small{color:#86e7d7}#analysis #protected{background:#d9f0e6}.weight{font-weight:700}
@@ -63,7 +72,7 @@ html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;b
 <details id=track><summary>올해 표본 변화와 자동 보정</summary><h2>실제 업데이트에서 관측한 변화</h2><p id=observed></p><div id=movements><p id=changesText></p><p id=switches></p><div class=scroll id=flows></div><div id=matrix class=scroll></div><small>직전에 이 학과보다 선호한 동일 군·모집단위의 예측 변화입니다. 칸은 비교 건수이고 같은 지원자가 여러 번 포함될 수 있습니다. 실제 합격률을 뜻하지 않습니다.</small></div>
 <div class=panel><h3>올해 실제 회차로 자동 보정</h3><p id=adjustNote></p><div id=forecast><div class=scroll id=replay></div><p>순위 차이는 양수일수록 예상선 밖이고, 점수 차이는 음수일수록 예상컷 아래입니다. 재현 범위는 이전 변화량을 한 번씩 적용한 예시입니다.</p><details><summary>시점별 검증 · 평균 절대오차</summary><div class=scroll id=audit></div><p>같은 간격의 두 번째 변화부터 각 시점 이전의 변화 중앙값을 더한 예측과 현재값 유지를 비교합니다. 누적 오차가 더 작은 방식을 쓰고 동률이면 현재값을 유지합니다. 당시 자동 선택의 오차도 해당 시점 이전 자료로만 계산합니다. 검증 횟수가 적으면 우연에 민감합니다.</p></details></div><p>올해 같은 간격의 실제 회차끼리만 비교합니다. 누락된 지표와 범위로만 알려진 등수는 해당 계산에서 뺍니다. 과거 학년도와 가상 회차는 사용하지 않습니다. 이 추정은 V8.1 등수와 진학사 격차를 대상으로 하며 V9 범위에는 가산하지 않습니다.</p></div>
 <h3>올해 상위권 이동과 점수 격차</h3><div class=scroll id=yearRows></div><p>추가 후보 수는 전체 모의지원과 분석 표본의 집계 시점과 포함 관계가 일치할 때만 성립합니다. 실제 경쟁자로 더하지 않습니다.</p></details><details id=guide><summary>업데이트 때 보낼 캡처 목록</summary><p>① 업데이트 날짜·모집 정원·지원 현황·본인 등수와 점수·칸수·분석 인원과 허수 제외 수</p><p>② 1등부터 본인까지 등수·총점 목록</p><p>③ 본인보다 앞선 전원의 상세정보 · 등수, 가·나·다군 대학과 모집단위, 합불 예측 및 등록순위</p><p>④ 최초·최종 합격 예상 인원, 평균, 컷</p><p>⑤ 보조 자료 · 전체 모의지원 인원과 내 순위, 점수 분포, 예상 최종 합격자 영역별 평균</p><p>정원 변경이나 최종 경쟁률이 발표되면 해당 화면도 보내세요. 이름·수험번호 등은 가려 주세요. 캡처는 채팅에 보내고 이곳에는 회차 JSON만 추가합니다.</p></details>
-<section id=history hidden><h2>회차별 변화 · 현재 표본 기준</h2><p>날짜를 선택하면 해당 회차의 결과를 볼 수 있어요. 진입과 이탈은 상위 목록에서 바뀐 점수의 수입니다.</p><div class=scroll id=dates></div></section>
+<section id=history hidden><h2>회차별 변화 · 현재 표본 기준</h2><p>날짜를 선택하면 해당 회차의 결과를 볼 수 있어요. 진입과 이탈은 상위 목록에서 바뀐 점수의 수입니다.</p><p><span class="within">파란색은 기준 이내</span> · <span class="over">빨간색은 기준 초과</span>입니다. V9는 범위의 큰 등수를 모집인원과, 표본 등수는 진학사 최종합 등수와 비교합니다.</p><div class=scroll id=dates></div></section>
 <section><div class=line><h2>합격선과 내 점수</h2><span class=pill id=cutmove></span></div><div class=panel><strong id=cutmain></strong><div id=cutplot style="max-width:510px;margin:auto"></div><small><span class=teal>● 최종합</span>　<span class=amber>● 최초합</span>　·　내 점수에서 예상컷을 뺀 값</small></div><div class=scroll id=cuttable></div></section><section id=timeline><h2>날짜별 변화 · 현재 표본 기준</h2><p id=trendnote></p>
 <div class=panel><h3>등록순위 반영 등수</h3><strong id=rankval></strong><div id=rankplot style="max-width:510px;margin:auto"></div><small>위로 갈수록 좋은 순위　·　<span class=amber>점선은 모집 정원</span></small></div>
 <div class=pair><div class=panel><h3>진학사 예상 합격선과 내 위치</h3><div id=rawplot></div><small><span class=teal>실선은 내 표본 등수</span>　·　<span class=amber>점선은 예상 합격 인원 기준 순위</span></small></div>
@@ -261,6 +270,15 @@ function sensitivity(r){
  }
  const lo=Math.min(...models.map(v=>v.lo)),hi=Math.max(...models.map(v=>v.hi))
  return {lo,hi,models,full}
+}
+function historyRank(label,value,limit){
+ if(!Number.isFinite(value)||!Number.isFinite(limit))return label
+ const ok=value<=limit
+ return '<span class="'+(ok?'within':'over')+'" title="'+(ok?'기준 이내':'기준 초과')+'">'+label+'</span>'
+}
+function historyV9(t){
+ const upper=t.sensitivity.lo==null?null:Math.round((t.worst+t.sensitivity.hi)*10+1e-9)/10
+ return historyRank(fineRank(t),upper,t.seats)
 }
 function fineRank(r){
  const s=r.sensitivity
@@ -677,7 +695,7 @@ $('remove').textContent=r.date+(r.simulation?' 가상 회차만 삭제':' 회차
 $('stamp').textContent=r.date.replaceAll('-','. ')+'　'+(r.simulation?'가상 테스트':i===0?'🔒 기준 기록':i===latest()?'최신 기록':'이전 기록')
 renderMain(r,p);measure(i);standings()
 $('history').hidden=false
-table('dates',['기준일','V8.1 실질 등수','V8.3 보정 등수','V9 예상 범위','모집인원','표본 등수','진학사 최종합 등수','진입','이탈','정보 미상'],list.map((t,j)=>['<button aria-pressed="'+(i===j)+'" data-i="'+j+'">'+(j===0?"🔒 ":"")+esc(t.date)+(t.simulation?' (가상)':'')+'</button>',ranks(t),rank82(t,t.smooth),fineRank(t),t.seats,t.rank,t.accepted??'미확인',j?t.enter:'—',j?t.out:'—',t.unknown]).reverse())
+table('dates',['기준일','V8.1 실질 등수','V8.3 보정 등수','V9 예상 범위','모집인원','표본 등수','진학사 최종합 등수','진입','이탈','정보 미상'],list.map((t,j)=>['<button aria-pressed="'+(i===j)+'" data-i="'+j+'">'+(j===0?"🔒 ":"")+esc(t.date)+(t.simulation?' (가상)':'')+'</button>',ranks(t),rank82(t,t.smooth),historyV9(t),t.seats,historyRank(t.rank,t.rank,t.accepted),t.accepted??'미확인',j?t.enter:'—',j?t.out:'—',t.unknown]).reverse())
 showRows()}
 $('filters').onclick=e=>{if(e.target.dataset.i){filter=+e.target.dataset.i;showRows()}}
 $('dates').onclick=e=>{if(e.target.dataset.i){show(+e.target.dataset.i);window.scrollTo(0,0)}}
