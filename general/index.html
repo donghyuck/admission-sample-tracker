@@ -57,7 +57,7 @@ html{scroll-padding-top:14px}body{overflow-wrap:anywhere}#remove{color:#a6341f;b
 <details><summary>이 학과 기록 백업</summary><p>기준일과 추가 회차를 한 파일에 저장합니다. 브라우저 데이터가 삭제되면 보호된 기록도 사라질 수 있으니 백업 파일을 보관하세요. 학과 전환 화면에서 백업 파일을 선택하면 같은 학과의 빠진 회차만 복원합니다.</p><button id=backup>학과 전체 백업</button></details><section id=watch><div class=line><h2>누가 다른 대학으로 이동할까?</h2><span class=tag>상위 표본 전원 지원 가정</span></div>
 <div id=mix></div>
 <div><div><div id=breakdown></div><small>각 행을 누르면 해당 표본의 지원 내역을 볼 수 있어요.</small></div>
-</div><div class=pair><div class=panel><h3>진학사 최종합 예상선과 비교</h3><strong id=jin></strong><p id=jincut></p><p>진학사 예상 인원에는 충원이 포함됩니다. 원래 표본 등수와 비교하며, 이탈을 반영한 등수는 모집 정원과 비교합니다.</p></div>
+</div><div class=pair><div class=panel><h3>진학사 최종합 예상선과 비교</h3><strong id=jin></strong><p id=jincut></p><p>진학사 최종합 예상 인원에는 충원이 포함됩니다. 원래 표본 등수와 비교하며, 이탈을 반영한 등수는 모집 정원과 비교합니다.</p></div>
 <div class=panel><h3>올해 상위 표본의 이동 예상 비율</h3><strong id=sampleRate></strong><p>현재 등록순위와 타 대학 합불 예측이 그대로 실현될 때의 비율입니다. 실제 등록 포기율은 확인되지 않았습니다.</p></div></div>
 </section>
 <details id=track><summary>올해 표본 변화와 자동 보정</summary><h2>실제 업데이트에서 관측한 변화</h2><p id=observed></p><div id=movements><p id=changesText></p><p id=switches></p><div class=scroll id=flows></div><div id=matrix class=scroll></div><small>직전에 이 학과보다 선호한 동일 군·모집단위의 예측 변화입니다. 칸은 비교 건수이고 같은 지원자가 여러 번 포함될 수 있습니다. 실제 합격률을 뜻하지 않습니다.</small></div>
@@ -677,7 +677,7 @@ $('remove').textContent=r.date+(r.simulation?' 가상 회차만 삭제':' 회차
 $('stamp').textContent=r.date.replaceAll('-','. ')+'　'+(r.simulation?'가상 테스트':i===0?'🔒 기준 기록':i===latest()?'최신 기록':'이전 기록')
 renderMain(r,p);measure(i);standings()
 $('history').hidden=false
-table('dates',['기준일','V8.1 실질 등수','V8.3 보정 등수','V9 예상 범위','표본 등수','진학사 예상 인원','예상선과 차이','정원','진입','이탈','정보 미상'],list.map((t,j)=>['<button aria-pressed="'+(i===j)+'" data-i="'+j+'">'+(j===0?"🔒 ":"")+esc(t.date)+(t.simulation?' (가상)':'')+'</button>',ranks(t),rank82(t,t.smooth),fineRank(t),t.rank,t.accepted??'미확인',distance(t.gap),t.seats,j?t.enter:'—',j?t.out:'—',t.unknown]).reverse())
+table('dates',['기준일','V8.1 실질 등수','V8.3 보정 등수','V9 예상 범위','표본 등수','진학사 최종합 예상 인원','정원','진입','이탈','정보 미상'],list.map((t,j)=>['<button aria-pressed="'+(i===j)+'" data-i="'+j+'">'+(j===0?"🔒 ":"")+esc(t.date)+(t.simulation?' (가상)':'')+'</button>',ranks(t),rank82(t,t.smooth),fineRank(t),t.rank,t.accepted??'미확인',t.seats,j?t.enter:'—',j?t.out:'—',t.unknown]).reverse())
 showRows()}
 $('filters').onclick=e=>{if(e.target.dataset.i){filter=+e.target.dataset.i;showRows()}}
 $('dates').onclick=e=>{if(e.target.dataset.i){show(+e.target.dataset.i);window.scrollTo(0,0)}}
