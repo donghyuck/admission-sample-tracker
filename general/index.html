@@ -147,11 +147,24 @@ function addSchoolButton(id,x){
  b.onclick=()=>openMajor(id);$('choose').append(b);$('stored').hidden=false
 }
 function readList(){
+ const items=[]
  for(let j=0;j<localStorage.length;j++){
   const k=localStorage.key(j)
-  if(k.startsWith(recordKey(''))){
-   let x=JSON.parse(localStorage.getItem(k));addSchoolButton(idOf(x),x)
-  }
+  if(k.startsWith(recordKey('')))items.push(JSON.parse(localStorage.getItem(k)))
+ }
+ const cmp=(a,b)=>norm(a).localeCompare(norm(b),'ko')
+ const school=x=>norm(x.university).split(/[[(]/)[0].trim().replace(/대학교$/,'대')
+ const box=$('choose')
+ box.replaceChildren()
+ for(const g of [...groups,null]){
+  const rows=items.filter(x=>g?x.group===g:!groups.includes(x.group))
+  if(!rows.length)continue
+  rows.sort((a,b)=>cmp(school(a),school(b))||cmp(a.university,b.university)||cmp(a.department,b.department)||b.year-a.year||cmp(a.track||'일반',b.track||'일반'))
+  const heading=document.createElement('h3')
+  heading.textContent=(g?g+'군':'모집군 미확인')+' · '+rows.length+'개'
+  heading.style.cssText='margin:14px 0 2px;color:#00695f;border-bottom:1px solid #bedbd8;padding-bottom:6px'
+  box.append(heading)
+  for(const x of rows)addSchoolButton(idOf(x),x)
  }
 }
 let pending=null
